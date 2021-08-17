@@ -35,9 +35,6 @@ We are pleased to release v1.1.
 * Telemetry
  
      - Provide telemetry data to monitoring systems (https://github.com/kubearmor/kubearmor-prometheus-exporter)
-## Enterprise Features
-### System Policy Discovery
-           Coming Soon..
 
 ***
 # v1.0
