@@ -49,12 +49,15 @@ Following is the mapped seccomp profile:
 K8s, Docker or any other container runtime allows the user to set just a single seccomp policy per pod. The seccomp policy has to be annotated as part of the container label and the pod needs to be restarted for any change in the policy. This is the primary reason for having a separate `kscmp` kind and not just reusing the existing `ksp` with seccomp rules.
 
 ### Handling multiple `kscmp` policies per pod
-There could be at most one seccomp policy per container. Thus when there are multiple seccomp policies pushed for the same pod then the seccomp rules have to be intersected. General rule of thumb would be that **a syscall deny would always take precedence in case there are multiple seccomp rules for the same syscall**.
+There could be at most one seccomp policy per container. Thus when there are multiple seccomp policies pushed for the same pod then the seccomp rules have to be merged. General rule of thumb would be that **a syscall deny would always take precedence in case there are multiple seccomp rules for the same syscall**.
 
 Consider an example:
-1. Policy 1: kscmp1 - allow{s1, s2}, deny{s3}
+1. Policy 1: kscmp1 - allow{s1, s2, s4}, deny{s3}
 2. Policy 2: kscmp2 - allow{s1, s3}, deny{s2}
-Here s1, s2, s3 are 3 different syscalls and kscmp1/2 are two `KubeArmorSeccompPolicy`.
+Here s1, s2, s3, s4 are 4 different syscalls and kscmp1/2 are two `KubeArmorSeccompPolicy`.
 
-Final Seccomp Profile after merging the kscmp policies will be: allow {s1}, deny {s2, s3}
+Final Seccomp Profile after merging the kscmp policies will be: **allow {s1, s4}, deny {s2, s3}**
+
+Lets assume that policy kscmp2 get deleted at a later point in time. The final seccomp profile in that case would be: **allow{s1, s2, s4}, deny{s3}**
+
 
