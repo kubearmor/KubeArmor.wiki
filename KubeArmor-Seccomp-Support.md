@@ -16,8 +16,8 @@ spec:
     matchLabels:
       app: wordpress
   seccomp:
-    arch: x86_64, x86, x32    #OPTIONAL
-    syscalls: accept4, epoll_wait, pselect6, futex, madvise
+    arch: [x86_64, x86, x32]    #OPTIONAL
+    syscalls: [accept4, epoll_wait, pselect6, futex, madvise]
     action: Allow
 ```
 
