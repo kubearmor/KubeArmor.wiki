@@ -62,6 +62,7 @@ Lets assume that policy kscmp2 get deleted at a later point in time. The final s
 
 
 ## TODOs
+- [ ] KubeArmor restart: Reload seccomp profiles
 - [ ] What happens when the workload moves from one node to another and that the architectures (x86, arm,...) of these two nodes differ?
 - [ ] Volume mount for `/etc/seccomp` ... The `/etc/seccomp` has to be created when kubearmor is deployed.
 - [ ] Test: Even if apparmor/selinux is not available, seccomp should still work
