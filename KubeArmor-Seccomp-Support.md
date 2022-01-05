@@ -61,3 +61,5 @@ Final Seccomp Profile after merging the kscmp policies will be: **allow {s1, s4}
 Lets assume that policy kscmp2 get deleted at a later point in time. The final seccomp profile in that case would be: **allow{s1, s2, s4}, deny{s3}**
 
 
+## TODOs
+1. What happens when the workload moves from one node to another and that the architectures (x86, arm,...) of these two nodes differ?
