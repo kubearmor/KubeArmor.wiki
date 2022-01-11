@@ -66,6 +66,7 @@ Lets assume that policy kscmp2 get deleted at a later point in time. The final s
 - [ ] What happens when the workload moves from one node to another and that the architectures (x86, arm,...) of these two nodes differ?
 - [ ] Volume mount for `/etc/seccomp` ... The `/etc/seccomp` has to be created when kubearmor is deployed.
 - [ ] Test: Even if apparmor/selinux is not available, seccomp should still work
+- [ ] Prepare DevSecOps flow for managing/handling seccomp policies with auto discovery.
 
 ## How is kscmp different from normal seccomp?
 1. Multiple kscmp's are allowed ... Docker allows only single seccomp profile per container.
