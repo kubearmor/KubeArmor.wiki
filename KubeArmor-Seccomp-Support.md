@@ -67,6 +67,8 @@ Lets assume that policy kscmp2 get deleted at a later point in time. The final s
 - [ ] Volume mount for `/etc/seccomp` ... The `/etc/seccomp` has to be created when kubearmor is deployed.
 - [ ] Test: Even if apparmor/selinux is not available, seccomp should still work
 - [ ] Prepare DevSecOps flow for managing/handling seccomp policies with auto discovery.
+- [ ] Handle creation of `/var/lib/kubelet/seccomp/` folder during KubeArmor init time.
+- [ ] Check location of seccomp folder on different k8s implementations (k3s/minikube/GKE/EKS/AKS)
 
 ## How is kscmp different from normal seccomp?
 1. Multiple kscmp's are allowed ... Docker allows only single seccomp profile per container.
