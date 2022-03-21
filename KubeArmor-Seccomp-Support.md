@@ -60,6 +60,12 @@ Final Seccomp Profile after merging the kscmp policies will be: **allow {s1, s4}
 
 Lets assume that policy kscmp2 get deleted at a later point in time. The final seccomp profile in that case would be: **allow{s1, s2, s4}, deny{s3}**
 
+## Do we need to use any third-party library (such as libseccomp)?
+In case of k8s, the underlying container runtime (such as docker, containerd) does the job of enforcement. The enforcement can be done only by the process that forks the workloads and in case of k8s that process is runc.
+
+Kubearmor needs to create the json profile and set the annotations appropriately for the container runtime to use it. For VM/bare-metal workloads, we need to do the same with systemd i.e., instruct systemd to use a given seccomp profile (example here). For VM/bare-metal with containers (but without k8s), the runc/docker comes into the play again since they spawn the workload processes and are in charge of setting seccomp profile.
+
+libseccomp is primarily needed if someone wants to attach an ebpf filter with seccomp. seccomp-ebpf filter won't be needed for whitelist/blacklist based rules. Also I see that docker profile allows us to specify "parameterized syscalls" using the json profile as an input, so that takes care of even advanced use cases. (I checked that docker/runc do not internally link to libseccomp).
 
 ## TODOs
 - [ ] KubeArmor restart: Reload seccomp profiles
