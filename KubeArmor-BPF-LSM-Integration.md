@@ -57,21 +57,6 @@ struct data_t {
 
 ![](https://i.imgur.com/0Qth7Pl.png)
 
-## Hashing
-
-Files and Source Names can be huge. Worst case both add to 8192 bytes. Which is a very large entity for key. 
-So we hash that value to u32 key.
-We stored hashed values from userspace and lookup up hashed values from kernel space for decision making.
-
-We plan to use a Jenkins hash algorithm modified for use in ebpf land and matching implementation in user land.
-
-[Based on Event Auditor Implementation](https://github.com/kubearmor/KubeArmor/blob/990a852c88ab580011bde8a72adba33625ffcacd/KubeArmor/BPF/hash.h)
-
-Inspirations
- * https://en.wikipedia.org/wiki/Jenkins_hash_function
- * http://burtleburtle.net/bob/c/lookup3.c
- * https://github.com/tildeleb/hashland/blob/46daf2d89bba924a4269f30949050748548effb1/jenkins/jenkins.go
-
 ## Deeper Dive with Examples
 
 1. ![](https://i.imgur.com/B5ohdFb.png)
@@ -119,20 +104,29 @@ Inspirations
   }
 ```
 
+## Hashing
+
+Files and Source Names can be huge. Worst case both add to 8192 bytes. Which is a very large entity for key. 
+So we hash that value to u32 key.
+We stored hashed values from userspace and lookup up hashed values from kernel space for decision making.
+
+We plan to use a Jenkins hash algorithm modified for use in ebpf land and matching implementation in user land.
+
+[Based on Event Auditor Implementation](https://github.com/kubearmor/KubeArmor/blob/990a852c88ab580011bde8a72adba33625ffcacd/KubeArmor/BPF/hash.h)
+
+Inspirations
+ * https://en.wikipedia.org/wiki/Jenkins_hash_function
+ * http://burtleburtle.net/bob/c/lookup3.c
+ * https://github.com/tildeleb/hashland/blob/46daf2d89bba924a4269f30949050748548effb1/jenkins/jenkins.go
+
 ## TODO/ToCheck
-1. In the prototype code we extract path names to intermediate character arrays, But these add on BPF stack which has a limit of 512 bytes. So need to use Per CPU Arrays to store these values in buffers. [Ref](https://stackoverflow.com/questions/53627094/ebpf-track-values-longer-than-stack-size)
-2. List out LSM Hooks to be integrated with
-3. Find ways to extract resource and parent resource values in each of these Hooks.
+1. List out LSM Hooks to be integrated with
+2. Explore Hashing
+3. Analyse Performance Impact
 4. ...
 
 ## Miscellaneous Notes
-
-- **Path Values**
-    
-    - We get pathname directly from file,bprm,task structure.
-    But AppArmor mentions about path resolution using (dentry, vfsmount) from the file descriptor
-    Like [Tracee Code Ref](https://github.com/aquasecurity/tracee/blob/9b77a4c8197e2917edea2a5d617892cf3784eb51/pkg/ebpf/c/tracee.bpf.c#L1922)
-    
+  
 - **Pattern Matcher**
     - AppArmor has it's own DFA based regular expression matching engine
 https://elixir.bootlin.com/linux/latest/source/security/apparmor/match.c
