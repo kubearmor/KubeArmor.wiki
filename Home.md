@@ -8,6 +8,6 @@
 
 [KubeArmor Seccomp Support Design](https://github.com/kubearmor/KubeArmor/wiki/KubeArmor-Seccomp-Support)
 
-## Version Release Blog
+## Version Release Blogs
 
 [v0.3 Release Blog](https://github.com/kubearmor/KubeArmor/wiki/KubeArmor-version-release-v0.3)
