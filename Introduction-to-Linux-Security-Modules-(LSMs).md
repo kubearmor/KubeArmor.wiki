@@ -103,11 +103,15 @@ any other LSM. The capabilities security module is always ordered first in
 execution (controlled using [.order = LSM_ORDER_FIRST](https://github.com/torvalds/linux/blob/7d6beb71da3cc033649d641e1e608713b8220290/security/commoncap.c#L1470)
 flag).
 
-However, note that AppArmor, SELinux, and Smack security modules initialize
+Stackable vs Non-Stackable LSMs
+-------------------------------
+Note that AppArmor, SELinux, and Smack security modules initialize
 themselves as exclusive (`LSM_FLAG_EXCLUSIVE`) security modules. There cannot
 be two security modules in the system with `LSM_FLAG_EXCLUSIVE` flag set. Thus,
 this means that one cannot have any two of the following (SELinux, AppArmor,
 Smack) security modules registered simultaneously.
+
+BPF-LSM is a non-stackable LSM and thus can be used alongside AppArmor or SELinux.
 
 Permissive hooks in LSMs
 ------------------------
