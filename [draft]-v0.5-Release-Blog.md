@@ -17,7 +17,7 @@ Relevant Issues/PRs: [#484](https://github.com/kubearmor/KubeArmor/issues/484), 
 ### What happens if the OS image supports both AppArmor and BPF-LSM? What will be used for policy enforcement?
 If BPF-LSM is available, that takes priority by default. Note that BPF-LSM is a [stackable LSM](https://github.com/kubearmor/KubeArmor/wiki/Introduction-to-Linux-Security-Modules-(LSMs)#stackable-vs-non-stackable-lsms) (unlike AppArmor, SELinux) which means it can be enabled with existing non-stackable LSMs such as AppArmor/SELinux. Thus if for some reason the bpf-lsm enforcer fails, the AppArmor enforcer will be automatically used underneath the hood.
 
-# Support for AWS Bottlerocket and AWS Amazon Linux 2 (latest image)
+# Support for AWS Bottlerocket 🚀 and AWS Amazon Linux 2 (latest image)
 
 |   |   |
 |---|---|
@@ -30,11 +30,17 @@ Bottlerocket uses SELinux in enforcing mode for host-based security and for inte
 ### Want to try out AWS Bottlerocket with KubeArmor?
 Here is the [quick start guide](https://github.com/kubearmor/KubeArmor/wiki/KubeArmor-Bottlerocket-OS-deployment-guide).
 
-# Annotation Controller
+# KubeArmor Annotation Controller
+
+KubeArmor depends upon AppArmor, SELinux and the underlying LSMs for security policy enforcement. In the context of k8s, such policies could be specified as annotations. Before v0.5, Kubearmor used to apply deployment patch to inject such annotations. This resulted in the deployment to be restarted. Furthermore, one cannot apply annotations to pods that are not started as part of deployments.
+
+In v0.5, Kubearmor has started making use of k8s admission controller feature to inject annotations in the pod. This resolves the deployment restart issue as well as the annotations can now be applied to pods as well.
 
 <img src="https://user-images.githubusercontent.com/9133227/178907616-58d19959-dd5c-4de2-96c8-40980401f769.png" width="512">
 
 The detailed design document can be found [here](https://github.com/kubearmor/KubeArmor/wiki/Annotation-controller).
+
+Relevant issues/PRs: [#360](https://github.com/kubearmor/KubeArmor/issues/360), [#687](https://github.com/kubearmor/KubeArmor/pull/687), [#655](https://github.com/kubearmor/KubeArmor/pull/655)
 
 # Support for CRIO
 OpenShift in progress...
