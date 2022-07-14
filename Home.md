@@ -15,3 +15,5 @@
 # Version Release Blogs
 
 [v0.3 Release Blog](https://github.com/kubearmor/KubeArmor/wiki/KubeArmor-version-release-v0.3)
+
+[v0.5 Release Blog](https://github.com/kubearmor/KubeArmor/wiki/v0.5-Release-Blog)
