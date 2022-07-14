@@ -21,20 +21,15 @@ Follow the quickstart guide at [Using a Bottlerocket AMI with Amazon EKS](https:
 eksctl create cluster -f ./bottlerocket.yaml
 ```
 
-## 3. Deploying KubeArmor
-
-- Follow the [deployment guide](../../getting-started/deployment_guide.md) to install KubeArmor in the cluster.
-
-## Misc
-
-- EKS Node
-![image](https://user-images.githubusercontent.com/47106543/178899494-2154f959-8123-48b8-aa9e-27c5960a7764.png)
+Once you have your cluster created, you can check out your cluster using `kubectl`
 ```sh
 ~$ kubectl get nodes -owide
 NAME                             STATUS   ROLES    AGE     VERSION               INTERNAL-IP      EXTERNAL-IP    OS-IMAGE                               KERNEL-VERSION   CONTAINER-RUNTIME
 ip-192-168-18-137.ec2.internal   Ready    <none>   9m57s   v1.22.9-eks-0857b39   192.168.18.137   3.238.78.182   Bottlerocket OS 1.8.0 (aws-k8s-1.22)   5.10.118         containerd://1.6.6+bottlerocket
 ```
+## 3. Deploying KubeArmor
 
+- Follow the [deployment guide](https://github.com/kubearmor/KubeArmor/blob/main/getting-started/deployment_guide.md) to install KubeArmor in the cluster.
 - `karmor install`
 ![image](https://user-images.githubusercontent.com/47106543/178899960-972e08ef-50ce-459f-9ebe-7c07759b1efd.png)
 ![image](https://user-images.githubusercontent.com/47106543/178900181-7f5f787e-102f-45bb-98d2-6891e2d508ce.png)
