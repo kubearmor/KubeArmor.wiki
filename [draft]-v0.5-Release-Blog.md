@@ -43,14 +43,28 @@ The detailed design document can be found [here](https://github.com/kubearmor/Ku
 Relevant issues/PRs: [#360](https://github.com/kubearmor/KubeArmor/issues/360), [#687](https://github.com/kubearmor/KubeArmor/pull/687), [#655](https://github.com/kubearmor/KubeArmor/pull/655)
 
 # Support for CRIO
-OpenShift in progress...
+KubeArmor directly interfaces with container runtimes to get metadata like container’s namespaces, image and so on. This metadata is then used for generating rich telemetry data and policy enforcement.
+
+In the past, KubeArmor has supported Containerd and Docker and now with v0.5, KubeArmor will also support the CRI-O runtime. This has been made possible by leveraging the [CRI-API](https://github.com/kubernetes/cri-api). Also, if you have multiple container runtimes, you can now use the CRI_SOCKET environment var or the -criSocket flag with kubearmor for specifying one to use.
+
+<img src="https://user-images.githubusercontent.com/9133227/178956254-521e042a-9428-42b7-82db-57b07877902d.png" width="512">
+
+Relevant Issues/PRs: [#697](https://github.com/kubearmor/KubeArmor/pull/697)
 
 # Support for Microsoft AKS
+<img src="https://user-images.githubusercontent.com/9133227/178958512-d70b57d2-eaa1-4701-a191-c835d82782c2.png" width="128">
 
-# Support for defaultPosture
+KubeArmor now support Microsoft AKS. Microsoft AKS default OS images support AppArmor and thus KubeArmor could be readily supported.
+
+Relevant PRs: [#721](https://github.com/kubearmor/KubeArmor/pull/721)
 
 # Network rules support for SELinux
 
-# Improvement to kubearmor cli tool
+Kubearmor [network based rules](https://github.com/kubearmor/KubeArmor/blob/main/getting-started/security_policy_specification.md#network) allows one to limit network communication to only certain processes. It is possible to enable/disable TCP/UDP/ICMP communication for certain processes only.
 
-# New External Contributors for KubeArmor
+SELinux support was added as part of v0.4.4 but could not handle the [network based rules]. v0.5 adds support for network based rules.
+
+# Improvement to kubearmor cli tool
+[Kubearmor client tool](https://github.com/kubearmor/kubearmor-client) can be used to install, uninstall, watch alerts/telemetry, observe and discover kubearmor security policies. The client tool automatically identifies the underlying k8s/container platform and appropriates handles the deployment. The same client tool can be used across any deployment mode (viz, k8s, pure-containerized and VM/Bare-metal).
+
+Kubearmor client tool was extended to support different filtering options based on process name, resource type, namespace, labels etc. This filtering implementation was handled by a LFX mentee and is documented [here](https://sach1n.medium.com/lfx-mentorship-and-me-5bda26594f63).
