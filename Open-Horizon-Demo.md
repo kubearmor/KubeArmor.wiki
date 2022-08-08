@@ -26,7 +26,8 @@ Some interesting network connections:
 
 a) outgoing from anax to exchange-api (3090)
 
-![connection between anax and exchange-api](https://s3.us-west-2.amazonaws.com/secure.notion-static.com/52397ebd-91a7-480e-93f7-20cfd2130a13/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAT73L2G45EIPT3X45%2F20220806%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20220806T114220Z&X-Amz-Expires=86400&X-Amz-Signature=f4d4e9bdc33100092c8cdaef9650d69236b2b4c082167865f224e38a485925e8&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22&x-id=GetObject)
+![connection between anax and exchange-api](https://s3.us-west-2.amazonaws.com/secure.notion-static.com/7d2f689a-73d1-4157-b722-b2ccb9306b2b/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAT73L2G45EIPT3X45%2F20220808%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20220808T133737Z&X-Amz-Expires=86400&X-Amz-Signature=d9fef845467f54d63a1bb91f1474b1cae2493f61bcc1f06b95b989272e9e7a4f&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22&x-id=GetObject)
+**Here 192.168.1.49 is the IP address of the Management Hub VM**
 
 b) incoming to anax from hzn (8510)
 
