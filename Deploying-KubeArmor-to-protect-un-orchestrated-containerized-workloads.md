@@ -7,7 +7,7 @@ With [PR 709](https://github.com/kubearmor/KubeArmor/pull/709) merged, KubeArmor
 
 Note: Make sure that the container runtime (docker) is already running
 
-Compile and start KubeArmor
+Compile and start KubeArmor in systemd mode  
 ` make run-container`
 
 Create an Apparmor profile for a given policy:  
@@ -25,7 +25,7 @@ spec:
   - WARNING
   selector:
     matchLabels:
-      container: mongo
+      container: homeassistant
   file:
     matchPaths:
     - path: /etc/passwd
@@ -36,11 +36,11 @@ spec:
 
 ```
 
-Here notice the field `container: mongo`, here mongo is the container name to which we want to apply the policy.
+Here notice the field `container: homeassistant`, here homeassistant is the container name to which we want to apply the policy.
 To apply the policy run:
 `karmor vm policy add container_securitypolicy.yaml`
 
-This will create an apparmor profile at `/etc/apparmor.d/` with the name `kubearmor_<containername>` (kubearmor_mongo here) and will load the profile to apparmor.
+This will create an apparmor profile at `/etc/apparmor.d/` with the name `kubearmor_<containername>` (kubearmor_homeassistant here) and will load the profile to apparmor.
  
 ### Apply the apparmor profile to the desired container
-To run a container with KubeArmor enforcement using the apparmor profile kubearmor_mongo, pass `--security-opts apparmor=kubearmor_mongo` with the `docker run` command or if using docker-compose add:`security_opts: apparmor=kubearmor_mongo` under the container name in the docker-compose.yaml.
+To run a container with KubeArmor enforcement using the apparmor profile kubearmor_homeassistant, pass `--security-opts apparmor=kubearmor_homeassistant` with the `docker run` command or if using docker-compose add:`security_opts: apparmor=kubearmor_homeassistant` under the container name in the docker-compose.yaml.
