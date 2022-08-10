@@ -8,7 +8,7 @@ With [PR 709](https://github.com/kubearmor/KubeArmor/pull/709) merged, KubeArmor
 Note: Make sure that the container runtime (docker) is already running
 
 Compile and start KubeArmor
-` make; sudo -E ./kubearmor -enableKubeArmorHostPolicy -enableKubeArmorPolicy -k8s=false -criSocket=unix:///var/run/docker.sock `
+` make run-container`
 
 Create an Apparmor profile for a given policy:  
 
