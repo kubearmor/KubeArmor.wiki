@@ -31,7 +31,7 @@ ifconfig* (let’s assume it’s 192.168.34.233)
 export HZN_LISTEN_IP=192.168.34.233
 ```
 
-1.  Install the "all-in-one" script.  Read and follow (https://github.com/open-horizon/devops/tree/master/mgmt-hub), or just run the line below:
+1.  Install the "all-in-one" script.  Read and follow https://github.com/open-horizon/devops/tree/master/mgmt-hub, or just run the line below:
 
 ```
 curl -sSL https://raw.githubusercontent.com/open-horizon/devops/master/mgmt-hub/deploy-mgmt-hub.sh | bash
@@ -73,7 +73,7 @@ curl -sSL https://github.com/open-horizon/anax/releases/latest/download/agent-in
 
 **Installing Homeassistant**
 
-To install [[Open Horizon home-assistant service](https://github.com/open-horizon-services/service-homeassistant)](https://github.com/open-horizon-services/service-homeassistant):
+To install [Open Horizon home-assistant service](https://github.com/open-horizon-services/service-homeassistant):
 
 1. You will need to disable the agent as a container first:
 
@@ -97,4 +97,4 @@ make
 
 This will run the homeassistant container
 
-For more information refer  [[Open Horizon home-assistant service](https://github.com/open-horizon-services/service-homeassistant)](https://github.com/open-horizon-services/service-homeassistant).
+For more information refer  [Open Horizon home-assistant service](https://github.com/open-horizon-services/service-homeassistant).
