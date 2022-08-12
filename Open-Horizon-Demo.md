@@ -103,7 +103,7 @@ spec:
   - WARNING
   selector:
     matchLabels:
-      container: homeassistant
+      kubearmor.io/container.name: homeassistant
   process:
     matchDirectories:
     - dir: /sbin/
@@ -133,7 +133,7 @@ spec:
   - WARNING
   selector:
     matchLabels:
-      container: homeassistant
+      kubearmor.io/container.name: homeassistant      
   process:
     matchPaths:
       - path: /usr/sbin/update-ca-certificates
@@ -542,7 +542,7 @@ spec:
     - path: /package/admin/s6-linux-init-1.0.7.3/command/s6-linux-init
   selector:
     matchLabels:
-      container: homeassistant
+      kubearmor.io/container.name: homeassistant
   severity: 1
 ```
 *kubearmor_policies__container_namespace_homeassistant_autopol-system-3176082864.yaml*
