@@ -25,7 +25,7 @@ spec:
   - WARNING
   selector:
     matchLabels:
-      container: homeassistant
+      kubearmor.io/container.name: homeassistant
   file:
     matchPaths:
     - path: /etc/passwd
@@ -36,7 +36,7 @@ spec:
 
 ```
 
-Here notice the field `container: homeassistant`, here homeassistant is the container name to which we want to apply the policy.
+Here notice the field `kubearmor.io/container.name: homeassistant`, here homeassistant is the container name to which we want to apply the policy.
 To apply the policy run:
 `karmor vm policy add container_securitypolicy.yaml`
 
