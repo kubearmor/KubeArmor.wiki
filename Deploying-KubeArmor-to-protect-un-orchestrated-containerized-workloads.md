@@ -1,10 +1,11 @@
 # Deploying KubeArmor to protect un-orchestrated containerized workloads
 
-KubeArmor already supports k8s-orchestrated workloads and provides[ KVMService](https://github.com/kubearmor/kvm-service) that allows orchestrating security policies to VMs for non-k8s environments.
+KubeArmor already supports k8s-orchestrated workloads and provides[ KVMService](https://github.com/kubearmor/kvm-service) that allows orchestrating security policies to VMs for non-k8s environments.  
 With v0.5.5 release, KubeArmor now supports standalone un-orchestrated containers. KubeArmor in this mode supports both enforcement and observability of both the host and the containers running on it.
 
 ## KubeArmor on Open Horizon
 
+> **Note** This guide assumes both the Open Horizon Management Hub and Agent VM are running Ubuntu 20.04.  
 We will first need to install Open Horizon Management Hub and Agent node components. For that please follow the [Open Horizon setup](https://github.com/kubearmor/KubeArmor/wiki/Open-Horizon-setup) guide.
 
 
