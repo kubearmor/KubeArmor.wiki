@@ -5,7 +5,8 @@ With v0.5.5 release, KubeArmor now supports standalone un-orchestrated container
 
 ## KubeArmor on Open Horizon
 
-> **Note** This guide assumes both the Open Horizon Management Hub and Agent VM are running Ubuntu 20.04.  
+> **Note**
+> This guide assumes both the Open Horizon Management Hub and Agent VM are running Ubuntu 20.04.  
 We will first need to install Open Horizon Management Hub and Agent node components. For that please follow the [Open Horizon setup](https://github.com/kubearmor/KubeArmor/wiki/Open-Horizon-setup) guide.
 
 
