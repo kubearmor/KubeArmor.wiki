@@ -11,7 +11,7 @@ We will first need to install Open Horizon Management Hub and Agent node compone
 
 Now we will run KubeArmor as a systemd process on the Open Horizon Agent VM
 
-## Download and Install KubeArmor, kArmor  
+## Download and Install KubeArmor and kArmor  
 
 **KubeArmor Installation:**
 
