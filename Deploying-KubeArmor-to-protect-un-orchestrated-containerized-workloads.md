@@ -11,7 +11,7 @@ We will first need to install Open Horizon Management Hub and Agent node compone
 
 Now we will run KubeArmor as a systemd process on the Open Horizon Agent VM
 
-## Download and Install KubeArmor, kArmor and Discovery Engine
+## Download and Install KubeArmor, kArmor  
 
 **KubeArmor Installation:**
 
@@ -30,6 +30,8 @@ Now we will run KubeArmor as a systemd process on the Open Horizon Agent VM
 1. To check KubeArmor running status
 
 `sudo journalctl -u kubearmor -f`
+
+Note: kArmor should already be installed by the above KubeArmor installation, if not follow the below command. 
 
 **kArmor Installation:**
 
