@@ -16,7 +16,7 @@ Now we will run KubeArmor as a systemd process on the Open Horizon Agent VM
 **KubeArmor Installation:**
 
 1. Download the [latest release](https://github.com/kubearmor/KubeArmor/releases) of KubeArmor 
-`wget [https://github.com/kubearmor/KubeArmor/releases/download/v0.5.5/kubearmor_0.5.5_linux-amd64.deb](https://github.com/kubearmor/KubeArmor/releases/download/v0.5.5/kubearmor_0.5.5_linux-amd64.deb)`
+`wget https://github.com/kubearmor/KubeArmor/releases/download/v0.5.5/kubearmor_0.5.5_linux-amd64.deb`
 2. Install KubeArmor 
 
 `sudo apt install ./kubearmor_0.5.5_linux-amd64.deb`
