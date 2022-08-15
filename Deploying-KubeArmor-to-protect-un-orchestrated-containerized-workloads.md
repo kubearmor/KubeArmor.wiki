@@ -1,23 +1,44 @@
 # Deploying KubeArmor to protect un-orchestrated containerized workloads
 
 KubeArmor already supports k8s-orchestrated workloads and provides[ KVMService](https://github.com/kubearmor/kvm-service) that allows orchestrating security policies to VMs for non-k8s environments.
-With [PR 709](https://github.com/kubearmor/KubeArmor/pull/709) merged, KubeArmor will support standalone un-orchestrated containers (currently docker is tested). KubeArmor in this mode will support enforcement and observability in both the host and the containers running on it.
+With v0.5.5 release, KubeArmor now supports standalone un-orchestrated containers. KubeArmor in this mode supports both enforcement and observability of both the host and the containers running on it.
 
-### How to run KubeArmor to enforce security policies on a container?
+## KubeArmor on Open Horizon
 
-Note: Make sure that the container runtime (docker) is already running
+We will first need to install Open Horizon Management Hub and Agent node components. For that please follow the [Open Horizon setup](https://github.com/kubearmor/KubeArmor/wiki/Open-Horizon-setup) guide.
 
-Compile and start KubeArmor in systemd mode  
-` make run-container`
 
-Create an Apparmor profile for a given policy:  
+Now we will run KubeArmor as a systemd process on the Open Horizon Agent VM
 
-**_container_securitypolicy.yaml_**
-```text
+## Download and Install KubeArmor, kArmor and Discovery Engine
+
+**KubeArmor Installation:**
+
+1. Download the [latest release](https://github.com/kubearmor/KubeArmor/releases) of KubeArmor 
+`wget [https://github.com/kubearmor/KubeArmor/releases/download/v0.5.5/kubearmor_0.5.5_linux-amd64.deb](https://github.com/kubearmor/KubeArmor/releases/download/v0.5.5/kubearmor_0.5.5_linux-amd64.deb)`
+2. Install KubeArmor 
+
+`sudo apt install ./kubearmor_0.5.5_linux-amd64.deb`
+
+1. Start KubeArmor
+
+`sudo systemctl start kubearmor`
+
+1. To check KubeArmor running status
+
+`sudo journalctl -u kubearmor -f`
+
+**kArmor Installation:**
+
+`curl -sfL [http://get.kubearmor.io/](http://get.kubearmor.io/) | sudo sh -s -- -b /usr/local/bin`
+
+Let’s apply a sample policy
+
+```jsx
 apiVersion: security.kubearmor.com/v1
 kind: KubeArmorPolicy
 metadata:
-  name: block-secrets-access
+  name: block-certificates-access
 spec:
   severity: 10
   message: "a critical file was accessed"
@@ -26,19 +47,39 @@ spec:
   selector:
     matchLabels:
       kubearmor.io/container.name: homeassistant
-  file:
+  process:
     matchPaths:
-    - path: /etc/passwd
-    - path: /secret.txt
-    - path: /credentials/password
+      - path: /usr/sbin/update-ca-certificates
+  file:
+    matchDirectories:
+    - dir: /usr/share/ca-certificates/
+      recursive: true
+    - dir: /etc/ssl/
+      recursive: true
   action:
     Block
-
 ```
 
-Here notice the field `kubearmor.io/container.name: homeassistant`, here homeassistant is the container name to which we want to apply the policy.
-To apply the policy run:
-`karmor vm policy add container_securitypolicy.yaml`
+****block-secrets-access.yaml****
+
+Note: More predefined policies and auto-discovered policy can be found here: [https://github.com/kubearmor/openhorizon-demo/tree/main/Open-Horizon/policies](https://github.com/kubearmor/openhorizon-demo/tree/main/Open-Horizon/policies) 
+
+Here notice the field `kubearmor.io/container.name: homeassistant` homeassistant is the container name to which we want to apply the policy.
+To apply the policy run:  
+`karmor vm policy add block-secrets-access.yaml`
+
+To check all the logs:
+
+`karmor log —logFilter all`
+
+Filters: 
+
+```
+--logFilter <system|policy|all> - Filter to receive general system logs (system) or alerts on policy violation (policy) or both (all).
+--logType <ContainerLog|HostLog> - Source of logs - ContainerLog: logs from containers or HostLog: logs from the host
+--operation <Process|File|Network> - Type of logs based on process, file or network
+--container - Specify container name to view container specific logs
+```
 
 This will create an apparmor profile at `/etc/apparmor.d/` with the name `kubearmor_<containername>` (kubearmor_homeassistant here) and will load the profile to apparmor.
  
