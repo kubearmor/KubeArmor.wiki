@@ -31,9 +31,13 @@ Now we will run KubeArmor as a systemd process on the Open Horizon Agent VM
 
 `sudo journalctl -u kubearmor -f`
 
-Note: kArmor should already be installed by the above KubeArmor installation, if not follow the below command. 
+
 
 **kArmor Installation:**
+
+> **Note** kArmor should already be installed by the above KubeArmor installation. Check installation using `karmor version`.  
+
+If kArmor is not installed run:    
 
 `curl -sfL http://get.kubearmor.io/ | sudo sh -s -- -b /usr/local/bin`
 
