@@ -12,7 +12,7 @@ We will first need to install Open Horizon Management Hub and Agent node compone
 
 Now we will run KubeArmor as a systemd process on the Open Horizon Agent VM
 
-## Download and Install KubeArmor and kArmor  
+## Installation KubeArmor, kArmor and Discovery Engine  
 
 **KubeArmor Installation:**
 
@@ -24,11 +24,11 @@ Now we will run KubeArmor as a systemd process on the Open Horizon Agent VM
 
 `sudo apt install ./kubearmor_0.5.5_linux-amd64.deb`
 
-1. Start KubeArmor
+3. Start KubeArmor
 
 `sudo systemctl start kubearmor`
 
-1. To check KubeArmor running status
+4. To check KubeArmor running status
 
 `sudo journalctl -u kubearmor -f`
 
@@ -42,7 +42,28 @@ If kArmor is not installed run:
 
 `curl -sfL http://get.kubearmor.io/ | sudo sh -s -- -b /usr/local/bin`
 
-Let’s apply a sample policy
+**Discovery Engine Installation:**
+
+1. Download the [latest release](https://github.com/accuknox/discovery-engine/releases) of Discovery Engine  
+
+`wget https://github.com/accuknox/discovery-engine/releases/download/v0.6.1/knoxAutoPolicy_0.6.1_linux-amd64.deb`
+
+2. Install Discovery Engine 
+
+`sudo apt install ./knoxAutoPolicy_0.6.1_linux-amd64.deb`
+
+3. Start Discovery Engine  
+
+```
+sudo systemctl daemon-reload  
+sudo systemctl start knoxAutoPolicy
+```
+4. To check Discovery Engine running status
+
+`sudo journalctl -u knoxAutopolicy -f`
+
+
+Now, let’s apply a sample policy
 
 ```jsx
 apiVersion: security.kubearmor.com/v1
@@ -95,3 +116,19 @@ This will create an apparmor profile at `/etc/apparmor.d/` with the name `kubear
  
 ### Apply the apparmor profile to the desired container
 To run a container with KubeArmor enforcement using the apparmor profile kubearmor_homeassistant, pass `--security-opts apparmor=kubearmor_homeassistant` with the `docker run` command or if using docker-compose add:`security_opts: apparmor=kubearmor_homeassistant` under the container name in the docker-compose.yaml.
+
+## Auto discover least permissive security policy
+`karmor discover` tool can be used to automatically generate security policies. The output of the command can be redirected to a yaml file `karmor discover > discovered_policy.yaml`. This yaml file can then be applied to KubeArmor to provide least permissive security posture for both the Host and Containers running on it.  
+
+To apply security policy `discovered_policy.yaml`  
+
+```
+karmor vm policy add discovered_policy.yaml
+```
+> **Note**: Host security policies are identified by `kind: KubeArmorHostPolicy` and Container security policies have `kind: KubeArmorPolicy`. 
+
+## accuknox summary
+
+To check the internal functioning of the containers and the Host, we have command line utility option `accuknox summary`.  
+It displays information about the processes running, file accesses and network connections made in both the containers and the Host. This information can then be used to apply predefined security policies.
+
