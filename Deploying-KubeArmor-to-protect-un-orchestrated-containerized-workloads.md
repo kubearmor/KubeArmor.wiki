@@ -54,11 +54,11 @@ If kArmor is not installed run:
 
 1. Download the [latest release](https://github.com/accuknox/discovery-engine/releases) of Discovery Engine  
 
-`wget https://github.com/accuknox/discovery-engine/releases/download/v0.6.1/knoxAutoPolicy_0.6.1_linux-amd64.deb`
+`wget https://github.com/accuknox/discovery-engine/releases/download/v0.6.2/knoxAutoPolicy_0.6.2_linux-amd64.deb`
 
 2. Install Discovery Engine 
 
-`sudo apt install ./knoxAutoPolicy_0.6.1_linux-amd64.deb`
+`sudo apt install ./knoxAutoPolicy_0.6.2_linux-amd64.deb`
 
 3. Start Discovery Engine  
 
