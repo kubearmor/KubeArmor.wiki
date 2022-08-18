@@ -91,7 +91,7 @@ sudo apt install ./knoxAutoPolicy_0.6.3_linux-amd64.deb
 
 ```
 sudo systemctl daemon-reload  
-sudo systemctl start knoxAutoPolicy
+sudo systemctl restart knoxAutoPolicy
 ```
 4. To check Discovery Engine running status
 
