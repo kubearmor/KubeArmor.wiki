@@ -35,7 +35,7 @@ Now we will run KubeArmor as a systemd process on the Open Horizon Agent VM
 
 ## Installation KubeArmor, kArmor and Discovery Engine  
 
-**KubeArmor Installation:**
+* **KubeArmor Installation:**
 
 1. Download the [latest release](https://github.com/kubearmor/KubeArmor/releases) of KubeArmor  
 
@@ -48,6 +48,8 @@ wget https://github.com/kubearmor/KubeArmor/releases/download/v0.5.5/kubearmor_0
 ```
 sudo apt install ./kubearmor_0.5.5_linux-amd64.deb
 ```
+
+> Note that the above automatically installs `bpfcc-tools` with our package, but your distribution might have an older version of BCC. In case of errors, consider installing `bcc` from [source](https://github.com/iovisor/bcc/blob/master/INSTALL.md#source).
 
 3. Start KubeArmor
 
@@ -63,7 +65,7 @@ sudo journalctl -u kubearmor -f
 
 
 
-**kArmor Installation:**
+* **kArmor Installation:**
 
 > **Note** kArmor should already be installed by the above KubeArmor installation. Check installation using `karmor version`.  
 
@@ -73,7 +75,7 @@ If kArmor is not installed run:
 curl -sfL http://get.kubearmor.io/ | sudo sh -s -- -b /usr/local/bin
 ```
 
-**Discovery Engine Installation:**
+* **Discovery Engine Installation:**
 
 1. Download the [latest release](https://github.com/accuknox/discovery-engine/releases) of Discovery Engine  
 
@@ -91,8 +93,10 @@ sudo apt install ./knoxAutoPolicy_0.6.3_linux-amd64.deb
 
 ```
 sudo systemctl daemon-reload  
-sudo systemctl restart knoxAutoPolicy
+sudo systemctl start knoxAutoPolicy
 ```
+If you have previously installed discovery-engine, it's adviced to restart the service `sudo systemctl restart knoxAutoPolicy`
+
 4. To check Discovery Engine running status
 
 ```
@@ -564,3 +568,7 @@ UNIX      /package/admin/s6-2.11.1.0/command/s6-ipcclient  /run/s6-rc/servicedir
 
 It displays information about the processes running, file accesses and network connections made in both the containers and the Host. This information can then be used to apply predefined security policies.
 
+### Uninstall KubeArmor, kArmor and Discovery Engine  
+```
+sudo apt remove --purge kubearmor knoxautopolicy karmor
+```
