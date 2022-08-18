@@ -7,7 +7,11 @@
 
 
 ## How can KubeArmor help?
-KubeArmor running on agent edge node is aware about all the processes, file or network operation in the containers as well as those running directly on the host.  
+KubeArmor is a runtime security engine that can protect k8s-orchestrated, or pure containerized workloads as well as VM/Bare-Metal based worloads. Open Horizon deploys the edge workloads in either containerized mode or in k8s orchestrated mode. The Open Horizon Edge Agent operates directly on the host as a systemd process.
+
+<p align="center"><img src="https://user-images.githubusercontent.com/9133227/185325159-d97630b7-0aee-4c97-b8b3-a992349716f7.png" width="768"></p>
+
+KubeArmor running on edge node provides visibility and protectection for all the processes, file or network operation in the containers as well as those running directly on the host.  
 
 **Observability:** KubeArmor can provide container-aware observability information about the operations happening:
 1) from Agent node to Management Hub (and vice-versa)  
