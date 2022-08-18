@@ -188,7 +188,7 @@ This will create an apparmor profile at `/etc/apparmor.d/` with the name `kubear
 To run a container with KubeArmor enforcement using the apparmor profile kubearmor_homeassistant, pass `--security-opts apparmor=kubearmor_homeassistant` with the `docker run` command or if using docker-compose add:`security_opts: apparmor=kubearmor_homeassistant` under the container name in the docker-compose.yaml.
 
 ## Auto discover least permissive security policy
-`karmor discover` tool can be used to automatically generate security policies. The output of the command can be redirected to a yaml file `karmor discover > discovered_policy.yaml`. This yaml file can then be applied to KubeArmor to provide least permissive security posture for both the Host and Containers running on it.  
+`karmor discover` tool can be used to automatically generate security policies. The output of the command can be redirected to a yaml file `karmor discover --format yaml --labels "kubearmor.io/container.name=homeassistant" > discovered_policy.yaml`. This yaml file can then be applied to KubeArmor to provide least permissive security posture for both the Host and Containers running on it.  
 
 To apply security policy `discovered_policy.yaml`  
 
