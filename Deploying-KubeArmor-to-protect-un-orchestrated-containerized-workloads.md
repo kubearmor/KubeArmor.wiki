@@ -96,7 +96,7 @@ sudo systemctl start knoxAutoPolicy
 4. To check Discovery Engine running status
 
 ```
-sudo journalctl -u knoxAutopolicy -f
+sudo journalctl -u knoxAutoPolicy -f
 ```
 
 5. To see alerts on policy violation, run:
