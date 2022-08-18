@@ -1,13 +1,14 @@
 # Securing OpenHorizon Edge Workloads with KubeArmor 
 
 ## What is OpenHorizon?
-<TODO>
+[Open Horizon](https://www.lfedge.org/projects/openhorizon/) is a platform for managing the service software lifecycle of containerized workloads and related machine learning assets. It enables autonomous management of applications deployed to distributed webscale fleets of edge computing nodes and devices without requiring on-premise administrators.
 
 ## Threat Analysis for OpenHorizon
 <TODO>
 
 ## How can KubeArmor help?
-<TODO>
+KubeArmor running on agent edge node is aware about all the processes, file or network operation in the containers as well as those running directly on the host. 
+It can protect both the host and workloads by enforcing security policies.
 
 KubeArmor already supports k8s-orchestrated workloads and provides[ KVMService](https://github.com/kubearmor/kvm-service) that allows orchestrating security policies to VMs for non-k8s environments.  
 With v0.5.5 release, KubeArmor now supports standalone un-orchestrated containers. KubeArmor in this mode supports both enforcement and observability of the host and the containers running on it.
