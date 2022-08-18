@@ -570,6 +570,10 @@ UNIX      /package/admin/s6-2.11.1.0/command/s6-ipcclient  /run/s6-rc/servicedir
 It displays information about the processes running, file accesses and network connections made in both the containers and the Host. This information can then be used to apply predefined security policies.
 
 ### Uninstall KubeArmor, kArmor and Discovery Engine  
+We will first stop the KubeArmor and Discovery Engine system service and then will uninstall the packages.
+
 ```
+sudo systemctl stop kubearmor knoxAutoPolicy
 sudo apt remove --purge kubearmor knoxautopolicy karmor
 ```
+
