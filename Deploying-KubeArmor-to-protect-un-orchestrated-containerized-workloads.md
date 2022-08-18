@@ -33,19 +33,27 @@ Now we will run KubeArmor as a systemd process on the Open Horizon Agent VM
 
 1. Download the [latest release](https://github.com/kubearmor/KubeArmor/releases) of KubeArmor  
 
-`wget https://github.com/kubearmor/KubeArmor/releases/download/v0.5.5/kubearmor_0.5.5_linux-amd64.deb`  
+```
+wget https://github.com/kubearmor/KubeArmor/releases/download/v0.5.5/kubearmor_0.5.5_linux-amd64.deb
+```
 
 2. Install KubeArmor 
 
-`sudo apt install ./kubearmor_0.5.5_linux-amd64.deb`
+```
+sudo apt install ./kubearmor_0.5.5_linux-amd64.deb
+```
 
 3. Start KubeArmor
 
-`sudo systemctl start kubearmor`
+```
+sudo systemctl start kubearmor
+```
 
 4. To check KubeArmor running status
 
-`sudo journalctl -u kubearmor -f`
+```
+sudo journalctl -u kubearmor -f
+```
 
 
 
@@ -55,17 +63,23 @@ Now we will run KubeArmor as a systemd process on the Open Horizon Agent VM
 
 If kArmor is not installed run:    
 
-`curl -sfL http://get.kubearmor.io/ | sudo sh -s -- -b /usr/local/bin`
+```
+curl -sfL http://get.kubearmor.io/ | sudo sh -s -- -b /usr/local/bin
+```
 
 **Discovery Engine Installation:**
 
 1. Download the [latest release](https://github.com/accuknox/discovery-engine/releases) of Discovery Engine  
 
-`wget https://github.com/accuknox/discovery-engine/releases/download/v0.6.3/knoxAutoPolicy_0.6.3_linux-amd64.deb`
+```
+wget https://github.com/accuknox/discovery-engine/releases/download/v0.6.3/knoxAutoPolicy_0.6.3_linux-amd64.deb
+```
 
 2. Install Discovery Engine 
 
-`sudo apt install ./knoxAutoPolicy_0.6.3_linux-amd64.deb`
+```
+sudo apt install ./knoxAutoPolicy_0.6.3_linux-amd64.deb
+```
 
 3. Start Discovery Engine  
 
@@ -75,12 +89,26 @@ sudo systemctl start knoxAutoPolicy
 ```
 4. To check Discovery Engine running status
 
-`sudo journalctl -u knoxAutopolicy -f`
+```
+sudo journalctl -u knoxAutopolicy -f
+```
 
+5. To see alerts on policy violation, run:
 
-Now, let’s apply a sample policy
+```
+karmor log
+```
 
-```jsx
+5. Now, let’s apply a sample policy: *block-secrets-access.yaml* using:
+
+```
+karmor vm policy add block-secrets-access.yaml
+```
+
+<details>
+<summary>block-secrets-access.yaml</summary>
+
+```yaml
 apiVersion: security.kubearmor.com/v1
 kind: KubeArmorPolicy
 metadata:
@@ -105,20 +133,43 @@ spec:
   action:
     Block
 ```
-
-****block-secrets-access.yaml****
+</details>
 
 Note: More predefined policies and auto-discovered policy can be found here: [https://github.com/kubearmor/openhorizon-demo/tree/main/Open-Horizon/policies](https://github.com/kubearmor/openhorizon-demo/tree/main/Open-Horizon/policies) 
 
 Here notice the field `kubearmor.io/container.name: homeassistant` homeassistant is the container name to which we want to apply the policy.
-To apply the policy run:  
-`karmor vm policy add block-secrets-access.yaml`
 
-To check all the logs:
+<details>
+<summary>`karmor log`</summary>
 
-`karmor log —logFilter all`
+```yaml
+HostName: knownymousagent-VirtualBox
+NamespaceName: container_namespace
+PodName: homeassistant
+ContainerName: homeassistant
+ContainerID: 77c3916a24f74915cd7d2eb51ff6a2425c3b4d6e72b805f735800d023d355338
+Type: MatchedPolicy
+PolicyName: block-certificates-access
+Severity: 10
+Message: a critical file was accessed
+Source: /bin/bash
+Resource: /usr/sbin/update-ca-certificates
+Operation: Process
+Action: Block
+Data: syscall=SYS_EXECVE
+Enforcer: AppArmor
+Result: Permission denied
+HostPID: 4922
+HostPPID: 4912
+PID: 116
+PPID: 110
+ParentProcessName: /bin/bash
+ProcessName: /usr/sbin/update-ca-certificates
+Tags: WARNING
+```
 
-Filters: 
+<details>
+<summary>Available filters</summary>
 
 ```
 --logFilter <system|policy|all> - Filter to receive general system logs (system) or alerts on policy violation (policy) or both (all).
@@ -126,6 +177,10 @@ Filters:
 --operation <Process|File|Network> - Type of logs based on process, file or network
 --container - Specify container name to view container specific logs
 ```
+</details>
+
+</details>
+
 
 This will create an apparmor profile at `/etc/apparmor.d/` with the name `kubearmor_<containername>` (kubearmor_homeassistant here) and will load the profile to apparmor.
  
@@ -144,6 +199,9 @@ karmor vm policy add discovered_policy.yaml
 
 ## accuknox summary
 
-To check the internal functioning of the containers and the Host, we have command line utility option `accuknox summary`.  
+To check the internal functioning of the containers and the Host, we have command line utility option 
+```
+accuknox summary
+```  
 It displays information about the processes running, file accesses and network connections made in both the containers and the Host. This information can then be used to apply predefined security policies.
 
