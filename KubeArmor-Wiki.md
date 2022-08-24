@@ -14,6 +14,8 @@
 
 * [KubeArmor Seccomp Support Design](https://github.com/kubearmor/KubeArmor/wiki/KubeArmor-Seccomp-Support)
 
+* [KubeArmor In-Kernel Event Auditor Design](https://docs.google.com/document/d/17ozYdpimFV6Mag2rtIvITI8lVRL_kBp7bCwhSlu2hvM/edit#heading=h.rzs4hd9m2831)
+
 # Version Release Blogs
 
 [v0.3 Release Blog](https://github.com/kubearmor/KubeArmor/wiki/KubeArmor-version-release-v0.3)
