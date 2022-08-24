@@ -1,12 +1,14 @@
-# KubeArmor wiki
+# General Articles
 
 * [Introduction to Linux Security Modules 🧰](https://github.com/kubearmor/KubeArmor/wiki/Introduction-to-Linux-Security-Modules-(LSMs))
 
-* [Supporting Policy Enforcement using BPF-LSM](https://github.com/kubearmor/KubeArmor/wiki/KubeArmor-BPF-LSM-Integration)
-
-   * [Unraveling BPF-LSM Superpowers 🛡️](https://github.com/kubearmor/KubeArmor/wiki/Unraveling-BPF-LSM-Superpowers-%F0%9F%9B%A1%EF%B8%8F)
+* [Unraveling BPF-LSM Superpowers 🛡️](https://github.com/kubearmor/KubeArmor/wiki/Unraveling-BPF-LSM-Superpowers-%F0%9F%9B%A1%EF%B8%8F)
 
 * [Protecting non-orchestrated containerized workloads](https://github.com/kubearmor/KubeArmor/wiki/Deploying-KubeArmor-to-protect-un-orchestrated-containerized-workloads)
+
+# Design Documents
+
+* [Supporting Policy Enforcement using BPF-LSM](https://github.com/kubearmor/KubeArmor/wiki/KubeArmor-BPF-LSM-Integration)
 
 * [KubeArmor Annotation Controller 🎛️](https://github.com/kubearmor/KubeArmor/wiki/Annotation-controller)
 
