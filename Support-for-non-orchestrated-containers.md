@@ -1,0 +1,1 @@
+# Support for non-orchestrated containers
