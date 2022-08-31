@@ -9,29 +9,31 @@ Our users can set policies to alerts for system call based on many criterias suc
 - system call source (binary or directory)
 - system call target (binary or directory)
 
-### Real example
-In this example we want to watch for `unlink` and `chown` system calls that originates from any binary under `/bin` directory and impact any binary under `/usr/`
+### Real life example
+In this example we want to watch for file deletions via the `unlink` system calls that impacts any directory under `/home/`.
 
-
+**KubeArmorPolicy:**
 ```
 apiVersion: security.kubearmor.com/v1
 kind: KubeArmorPolicy
 metadata:
-  name: kubearmor-syscall-demo
+  name: audit-home-rmdir
   namespace: default
 spec:
+  severity: 3
   selector:
     matchLabels:
       container: ubuntu-1
   syscalls:
     matchPaths:
     - syscall:
-      - unlink
-      - chown
-      path: /usr/
+      - rmdir
+      path: /home/
       recursive: true
-      fromSource:
-        - dir: /bin/
   action:
     Audit
 ```
+**Generated telemetry**
+![ksp-rmdir-syscall](https://user-images.githubusercontent.com/25206910/187589938-6ad72a0e-76cc-4346-9099-720f8c8bc30b.png)
+
+
