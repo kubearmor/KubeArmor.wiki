@@ -16,7 +16,7 @@
 
 * [KubeArmor In-Kernel Event Auditor Design](https://docs.google.com/document/d/17ozYdpimFV6Mag2rtIvITI8lVRL_kBp7bCwhSlu2hvM/edit#heading=h.rzs4hd9m2831)
 
-# Manually testing KubeArmor before a release
+# KubeArmor Release Checklist 
 [Documentation for manually testing KubeArmor](https://github.com/kubearmor/KubeArmor/wiki/KubeArmor-manual-tests-before-releases)
 # Version Release Blogs
 
