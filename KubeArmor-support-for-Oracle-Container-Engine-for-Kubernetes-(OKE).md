@@ -7,7 +7,7 @@ Oracle Unbreakable Enterprise Linux (UEK) is a distribution of Linux developed, 
 
 <img src="https://user-images.githubusercontent.com/9133227/217795443-ac386b74-6896-4268-bf48-c642d455cb8b.png" width="384" class="center" alt="oracle linux support">
 
-While UEK (Unbreakable Enterprise Linux) is a heavily fortified OS image, the security of the pods and the containers is still the responsibility of the application developer or provider. [KubeArmor](https://kubearmor.io/), a CNCF (Cloud Native Computing Foundation) sandbox project, is a runtime security engine that leverages extended Berkeley Packet Filter (eBPF) and Berkeley Packet Filter-Linux Security Module (BPF-LSM) to protect the pods and containers.
+While UEK (Unbreakable Enterprise Linux) is a heavily fortified OS image, the security of the pods and the containers is still the responsibility of the application developer. [KubeArmor](https://kubearmor.io/), a CNCF (Cloud Native Computing Foundation) sandbox project, is a runtime security engine that leverages extended Berkeley Packet Filter (eBPF) and Berkeley Packet Filter-Linux Security Module (BPF-LSM) to protect the pods and containers.
 
 With [version 0.5](https://github.com/kubearmor/KubeArmor/wiki/v0.5-Release-Blog), KubeArmor integrates with BPF-LSM for pod and container-based policy enforcement. BPF-LSM is a new LSM ([Linux Security Modules](https://github.com/kubearmor/KubeArmor/wiki/Introduction-to-Linux-Security-Modules-(LSMs))) that’s introduced in the newer kernels (version > 5.7). BPF-LSM allows KubeArmor to attach bpf-bytecode at LSM hooks that contain user-specified policy controls.
 
