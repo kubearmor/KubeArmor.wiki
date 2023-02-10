@@ -1,11 +1,10 @@
 # Introduction
 Oracle Container Engine for Kubernetes (OKE) is a managed [Kubernetes](https://www.oracle.com/cloud-native/container-engine-kubernetes/what-is-kubernetes/) service for operating containerized applications at scale while reducing the time, cost, and operational burden of managing the complexities of Kubernetes infrastructure. Container Engine for Kubernetes enables you to deploy Kubernetes clusters instantly and ensure reliable operations with automatic updates, patching, scaling, and more.
 
-Oracle Unbreakable Enterprise Linux (UEK) is a distribution of Linux developed, and maintained by Oracle and is primarily used on OKE. It is based on the Red Hat Enterprise Linux (RHEL) distribution and is designed to provide a stable and secure environment for running enterprise-level applications.
+[Oracle Linux](https://www.oracle.com/linux/) is a distribution of Linux developed and maintained by Oracle and is primarily used on OKE. It is based on the Red Hat Enterprise Linux (RHEL) distribution and is designed to provide a stable and secure environment for running enterprise-level applications. Oracle Linux includes Unbreakable Enterprise Kernel (UEK) which delivers business-critical performance and security optimizations for cloud and on-premises deployment.
 
 ## Supporting KubeArmor on Oracle Unbreakable Linux
-
-<img src="https://user-images.githubusercontent.com/9133227/217795443-ac386b74-6896-4268-bf48-c642d455cb8b.png" width="384" class="center" alt="oracle linux support">
+<img src="https://user-images.githubusercontent.com/9133227/218000108-9c205c70-7be1-4257-a74d-0d3e3b47c06a.png" width="512" class="center" alt="oracle linux support">
 
 While UEK (Unbreakable Enterprise Linux) is a heavily fortified OS image, the security of the pods and the containers is still the responsibility of the application developer. [KubeArmor](https://kubearmor.io/), a CNCF (Cloud Native Computing Foundation) sandbox project, is a runtime security engine that leverages extended Berkeley Packet Filter (eBPF) and Berkeley Packet Filter-Linux Security Module (BPF-LSM) to protect the pods and containers.
 
