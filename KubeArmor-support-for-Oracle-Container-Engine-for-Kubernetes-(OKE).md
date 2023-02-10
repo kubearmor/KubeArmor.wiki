@@ -6,7 +6,7 @@ Oracle Container Engine for Kubernetes (OKE) is a managed [Kubernetes](https://w
 ## Supporting KubeArmor on Oracle Unbreakable Linux
 <img src="https://user-images.githubusercontent.com/9133227/218000108-9c205c70-7be1-4257-a74d-0d3e3b47c06a.png" width="512" class="center" alt="oracle linux support">
 
-While UEK (Unbreakable Enterprise Linux) is a heavily fortified OS image, the security of the pods and the containers is still the responsibility of the application developer. [KubeArmor](https://kubearmor.io/), a CNCF (Cloud Native Computing Foundation) sandbox project, is a runtime security engine that leverages extended Berkeley Packet Filter (eBPF) and Berkeley Packet Filter-Linux Security Module (BPF-LSM) to protect the pods and containers.
+While UEK (Unbreakable Enterprise Linux) is a heavily fortified kernel image, the security of the pods and the containers are still the responsibility of the application developer. [KubeArmor](https://kubearmor.io/), a CNCF (Cloud Native Computing Foundation) sandbox project, is a runtime security engine that leverages extended Berkeley Packet Filter (eBPF) and Berkeley Packet Filter-Linux Security Module (BPF-LSM) to protect the pods and containers.
 
 With [version 0.5](https://github.com/kubearmor/KubeArmor/wiki/v0.5-Release-Blog), KubeArmor integrates with BPF-LSM for pod and container-based policy enforcement. BPF-LSM is a new LSM ([Linux Security Modules](https://github.com/kubearmor/KubeArmor/wiki/Introduction-to-Linux-Security-Modules-(LSMs))) that’s introduced in the newer kernels (version > 5.7). BPF-LSM allows KubeArmor to attach bpf-bytecode at LSM hooks that contain user-specified policy controls.
 
