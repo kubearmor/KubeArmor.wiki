@@ -3,10 +3,10 @@ Oracle Container Engine for Kubernetes (OKE) is a managed [Kubernetes](https://w
 
 [Oracle Linux](https://www.oracle.com/linux/) is a distribution of Linux developed and maintained by Oracle and is primarily used on OKE. It is based on the Red Hat Enterprise Linux (RHEL) distribution and is designed to provide a stable and secure environment for running enterprise-level applications. Oracle Linux includes Unbreakable Enterprise Kernel (UEK) which delivers business-critical performance and security optimizations for cloud and on-premises deployment.
 
-## Supporting KubeArmor on Oracle Unbreakable Linux
+## Supporting KubeArmor on Oracle Linux
 <img src="https://user-images.githubusercontent.com/9133227/218000108-9c205c70-7be1-4257-a74d-0d3e3b47c06a.png" width="512" class="center" alt="oracle linux support">
 
-While UEK (Unbreakable Enterprise Linux) is a heavily fortified kernel image, the security of the pods and the containers are still the responsibility of the application developer. [KubeArmor](https://kubearmor.io/), a CNCF (Cloud Native Computing Foundation) sandbox project, is a runtime security engine that leverages extended Berkeley Packet Filter (eBPF) and Berkeley Packet Filter-Linux Security Module (BPF-LSM) to protect the pods and containers.
+While UEK (Unbreakable Enterprise Kernel) is a heavily fortified kernel image, the security of the pods and the containers are still the responsibility of the application developer. [KubeArmor](https://kubearmor.io/), a CNCF (Cloud Native Computing Foundation) sandbox project, is a runtime security engine that leverages extended Berkeley Packet Filter (eBPF) and Berkeley Packet Filter-Linux Security Module (BPF-LSM) to protect the pods and containers.
 
 With [version 0.5](https://github.com/kubearmor/KubeArmor/wiki/v0.5-Release-Blog), KubeArmor integrates with BPF-LSM for pod and container-based policy enforcement. BPF-LSM is a new LSM ([Linux Security Modules](https://github.com/kubearmor/KubeArmor/wiki/Introduction-to-Linux-Security-Modules-(LSMs))) that’s introduced in the newer kernels (version > 5.7). BPF-LSM allows KubeArmor to attach bpf-bytecode at LSM hooks that contain user-specified policy controls.
 
