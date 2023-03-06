@@ -14,3 +14,9 @@
 
 4. Based on that, we make structured data for it, and store it. Then allow Karmor CLI to fetch the data and display.
 
+5. Also Generate Kyverno Policy for the same.
+
+![image](https://user-images.githubusercontent.com/23097199/223032626-1f51077f-6ff3-4b09-95b0-c51ba7a39c86.png)
+
+
+
