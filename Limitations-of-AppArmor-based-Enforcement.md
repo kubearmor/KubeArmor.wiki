@@ -1,5 +1,5 @@
 
-> Currently KubeArmor does not support enforcement leveraging Apparmor in cases where Kubernetes Deployments are configured with a security context `allowPrivilegeEscalation` is set to `false`.
+> Currently KubeArmor does not (full) support enforcement leveraging Apparmor in cases where Kubernetes Deployments are configured with a security context `allowPrivilegeEscalation` is set to `false`.
 
 ### Introduction
 
@@ -11,6 +11,50 @@ When a sub-process requires more privileges/permission than its parent process i
 
 Apparmor requires interaction with `no_new_privs` to transition to a sub-profile. This issue has been discussed in detail [here](https://gitlab.com/apparmor/apparmor/-/issues/304) on this issue on AppArmor Gitlab repository, there's an ongoing discussion to eliminate the `no_new_privs` to stacking a sub-profile which is part of the analysis to be implemented as a stable feature to the KubeArmor.
 
+KubeArmor leverages AppArmor sub-profiles to implement from source based rules to restrict/gain access by a process/binary. For example, the following KubeArmor Security Policy can be used to restrict access of binary `/bin/ls` from source `/bin/dash`.
+
+```yaml
+apiVersion: security.kubearmor.com/v1
+kind: KubeArmorPolicy
+metadata:
+  name: ksp-group-1-block-proc-path-from-source
+  namespace: multiubuntu
+spec:
+  severity: 5
+  message: "block /bin/bash executing /bin/ls"
+  selector:
+    matchLabels:
+      group: group-1
+  process:
+    matchPaths:
+    - path: /bin/ls
+      fromSource:
+      - path: /bin/dash
+  action:
+    Block
+```
 ### Security Context `allowPrivilegeEscalation` and `no_new_privs`
 
 When a Kubernetes pod container is configured with `allowPrivilegeEscalation: false` as a security context then it makes flag `no_new_privs` set on the container processes [[ref]](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/) and it will not be possible for a process to transition to an AppArmor sub-profile. This [issue](https://github.com/kubearmor/KubeArmor/issues/1119) on KubeArmor discusses this problem in the context of [Hasicorp Valut](https://www.vaultproject.io/) deployment.
+
+Therefore, **KubeArmor does not support policies with _from source rules_** for the Kubernetes deployments with security context as `allowPrivilegeEscalation:false`, on another **KubeArmor still do support _non from source_ rule-based policies** in such constrained security context.
+For example, The following KubeArmor Security policy can be applied to block access to the binary `/bin/sleep`.
+
+```yaml
+apiVersion: security.kubearmor.com/v1
+kind: KubeArmorPolicy
+metadata:
+  name: ksp-group-1-block-proc-path
+  namespace: multiubuntu
+spec:
+  severity: 5
+  message: "block /bin/sleep"
+  selector:
+    matchLabels:
+      group: group-1
+  process:
+    matchPaths:
+    - path: /bin/sleep
+  action:
+    Block
+```
