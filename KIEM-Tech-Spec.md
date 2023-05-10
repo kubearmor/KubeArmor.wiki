@@ -26,7 +26,7 @@ how to get the user/ group name is yet to be figured out
 
 ### how does the authentication server know what Kubernetes groups a user is a part of?
 
-![image](https://github.com/kubearmor/KubeArmor/assets/55346934/58ff860f-1175-4ca0-8e29-7fe81a8d21b6)
+![image](https://github.com/kubearmor/KubeArmor/assets/55346934/0c1d606d-c112-4187-8e07-dc0cab3ee151)
 
 AWS MAPPING to 
 
