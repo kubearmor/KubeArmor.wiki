@@ -20,8 +20,9 @@ For observability apply the respective policies and check `karmor logs` for corr
 - [ ] :mag: **Audit policy** - 
   - [ ] If Visibility enabled :-  Expected alert but no enforcement
   - [ ] else :- No alert and no enforcement  
-- [ ] :+1:  **Allow policy** - Expect alerts only for the resource(s) **not** mentioned in the policy  
+- [ ] :+1:  **Allow policy** - Expect alerts only for the resource(s) **not** mentioned in the policy 
   - [ ] **Default posture** - If it’s set to audit (that’s default) then for an applied Allow policy, we shouldn't be blocking other processes, instead we should get Audit alerts   
+  **NOTE:** In either case, you'll get alerts only when visibility is enabled
 
 
 ### :chart_with_upwards_trend: Performance analysis:
