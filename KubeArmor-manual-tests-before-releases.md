@@ -17,7 +17,9 @@ The documentation provides the tests for KubeArmor which should be performed bef
 For observability apply the respective policies and check `karmor logs` for corresponding logs.  
 
 - [ ] :stop_sign: **Block policy** - Expected alert + Block enforcement for the resource mentioned in the policy  
-- [ ] :mag: **Audit policy** - Expected alert but no enforcement  
+- [ ] :mag: **Audit policy** - 
+  - [ ] If Visibility enabled :-  Expected alert but no enforcement
+  - [ ] else :- No alert and no enforcement  
 - [ ] :+1:  **Allow policy** - Expect alerts only for the resource(s) **not** mentioned in the policy  
   - [ ] **Default posture** - If it’s set to audit (that’s default) then for an applied Allow policy, we shouldn't be blocking other processes, instead we should get Audit alerts   
 
