@@ -111,7 +111,7 @@ be two security modules in the system with `LSM_FLAG_EXCLUSIVE` flag set. Thus,
 this means that one cannot have any two of the following (SELinux, AppArmor,
 Smack) security modules registered simultaneously.
 
-BPF-LSM is a non-stackable LSM and thus can be used alongside AppArmor or SELinux.
+BPF-LSM is a stackable LSM and thus can be used alongside AppArmor or SELinux.
 
 Permissive hooks in LSMs
 ------------------------
