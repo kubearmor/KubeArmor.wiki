@@ -4,7 +4,10 @@
 
 * [Unraveling BPF-LSM Superpowers 🛡️](https://barun.cc/posts/bpf-lsm-armor/)
 
-* [Protecting non-orchestrated containerized workloads](https://github.com/kubearmor/KubeArmor/wiki/Deploying-KubeArmor-to-protect-un-orchestrated-containerized-workloads)
+* [KubeArmor Performance Benchmarking](https://github.com/kubearmor/KubeArmor/wiki/KubeArmor-Performance-Benchmarking-Data)
+
+* [KubeArmor Annotation Controller Design](https://github.com/kubearmor/KubeArmor/wiki/Annotation-controller)
+
 * [Support for Oracle Container Engine for Kubernetes (OKE)](https://github.com/kubearmor/KubeArmor/wiki/KubeArmor-support-for-Oracle-Container-Engine-for-Kubernetes-(OKE))
 
 # Design Documents
