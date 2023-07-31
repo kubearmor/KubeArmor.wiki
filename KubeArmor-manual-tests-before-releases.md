@@ -6,6 +6,7 @@ The documentation provides the tests for KubeArmor which should be performed bef
 - [ ] GKE COS 
   - [ ] Apparmor 
   - [ ] BPF LSM
+- [ ] RHEL (certain BPF_LSM primitives are not available on RHEL)
 
 ### :scroll:  Things to be tested:
 :shield:  **Enforcement** - Apparmor, BPF-LSM
