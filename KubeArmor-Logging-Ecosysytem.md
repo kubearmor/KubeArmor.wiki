@@ -1,1 +1,1 @@
-![image](https://github.com/kubearmor/KubeArmor/assets/9133227/b69cc2f6-191c-4728-9866-0ba46022b731)
+![image](https://github.com/kubearmor/KubeArmor/assets/9133227/a8ccc89d-d96b-4734-b6c6-0919345d9805)
