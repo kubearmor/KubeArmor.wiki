@@ -37,3 +37,4 @@ Authentication and Authorization:
 * Create RBAC policies with unique roles for users, administrators, developers, service accounts and infrastructure teams.
 * Access to Pod secrets should be restricted to those who needs to view them using k8s RBAC.
 
+For a more detailed information, check out: https://media.defense.gov/2022/Aug/29/2003066362/-1/-1/0/CTR_KUBERNETES_HARDENING_GUIDANCE_1.2_20220829.PDF
