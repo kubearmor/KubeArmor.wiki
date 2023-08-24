@@ -35,4 +35,4 @@ Authentication and Authorization:
 * Create RBAC policies with unique roles for users, administrators, developers, service accounts and infrastructure teams.
 * Access to Pod secrets should be restricted to those who needs to view them using k8s RBAC.
 
-Credits to parthyadav from the Kubearmor Telegram!
+_Credits to parthyadav from the Kubearmor Telegram!_
