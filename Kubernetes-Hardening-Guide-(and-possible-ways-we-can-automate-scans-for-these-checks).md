@@ -1,3 +1,5 @@
+_Credits to parthyadav from the Kubearmor Telegram!_
+
 Pod Hardening:
 * Build containers with application having non-root user with non-root group membership, set to non-root user in k8s manifest also
 * Use rootless container engines(checkout docker rootless container)
@@ -35,4 +37,3 @@ Authentication and Authorization:
 * Create RBAC policies with unique roles for users, administrators, developers, service accounts and infrastructure teams.
 * Access to Pod secrets should be restricted to those who needs to view them using k8s RBAC.
 
-_Credits to parthyadav from the Kubearmor Telegram!_
