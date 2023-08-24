@@ -1,6 +1,6 @@
 _Credits to parthyadav from the Kubearmor Telegram!_
 
-Pod Hardening:
+**Pod Hardening:**
 * Build containers with application having non-root user with non-root group membership, set to non-root user in k8s manifest also
 * Use rootless container engines(checkout docker rootless container)
 * Make container’s filesystem as immutable as possible(i.e. read only)
@@ -13,11 +13,11 @@ Pod Hardening:
 * Limit your Pod PIDs(using podPidsLimit: <int> in your kubelet file)(also reserve pid for system and kubernetes, --system-reserved, --kube-reserved)
 
 
-Namespace Hardening:
+**Namespace Hardening:**
 * Isolate namespaces for multiples individuals, teams or application using rbac rules
 * Limit resources(Resource Quota, LimitRange Policy)
 
-Network and Control-Plane Hardening:
+**Network and Control-Plane Hardening:**
 * Use a default network policy to deny all ingress and egress traffic to and from a pod.
 * Use TLS certificates to encrypt traffic for all services that are exposed externally using NodePort, LoadBalancer etc.
 * API Server should not be exposed to the internet or an untrusted network.
