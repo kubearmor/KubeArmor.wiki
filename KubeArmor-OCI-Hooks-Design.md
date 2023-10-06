@@ -1,5 +1,5 @@
 # Context
-[Overview](https://docs.google.com/document/d/1abw7IwlLCgS1VUQLHM5PtxbaYPwkkIZyQCzbcd7MLUg/edit#heading=h.xuwd8bkmdg31)
+[Overview](https://github.com/kubearmor/KubeArmor/wiki/KubeArmor-OCI-Hooks-Design/#overview)
 
 [Advantages of OCI Hooks](https://docs.google.com/document/d/1abw7IwlLCgS1VUQLHM5PtxbaYPwkkIZyQCzbcd7MLUg/edit#heading=h.jfj8467fojs2)
 
