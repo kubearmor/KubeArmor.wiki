@@ -1,4 +1,4 @@
-> [!NOTE]  
+> **Note**
 > This Design implementation was done under the LFX mentorship program by [Akshay Gaikwad](https://github.com/akshay196)
 
 # Context
