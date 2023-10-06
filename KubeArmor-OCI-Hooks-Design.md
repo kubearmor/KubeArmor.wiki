@@ -1,23 +1,26 @@
+> [!NOTE]  
+> This Design implementation was done under the LFX mentorship program by [Akshay Gaikwad](https://github.com/akshay196)
+
 # Context
 [Overview](https://github.com/kubearmor/KubeArmor/wiki/KubeArmor-OCI-Hooks-Design/#overview)
 
-[Advantages of OCI Hooks](https://docs.google.com/document/d/1abw7IwlLCgS1VUQLHM5PtxbaYPwkkIZyQCzbcd7MLUg/edit#heading=h.jfj8467fojs2)
+[Advantages of OCI Hooks](https://github.com/kubearmor/KubeArmor/wiki/KubeArmor-OCI-Hooks-Design#advantages-of-oci-hooks)
 
-[How do KubeArmor OCI hooks work?](https://docs.google.com/document/d/1abw7IwlLCgS1VUQLHM5PtxbaYPwkkIZyQCzbcd7MLUg/edit#heading=h.yzelsd5tnk3y)
+[How do KubeArmor OCI hooks work?](https://github.com/kubearmor/KubeArmor/wiki/KubeArmor-OCI-Hooks-Design#how-do-kubearmor-oci-hooks-work)
 
-[Steps to Setup KubeArmor OCI hook](https://docs.google.com/document/d/1abw7IwlLCgS1VUQLHM5PtxbaYPwkkIZyQCzbcd7MLUg/edit#heading=h.p94n5j5jtn6s)
+[Steps to Setup KubeArmor OCI hook](https://github.com/kubearmor/KubeArmor/wiki/KubeArmor-OCI-Hooks-Design#steps-to-setup-kubearmor-oci-hook)
 
-[Crio-O](https://docs.google.com/document/d/1abw7IwlLCgS1VUQLHM5PtxbaYPwkkIZyQCzbcd7MLUg/edit#heading=h.74j51jh5v2q)
+- [Crio-O](https://github.com/kubearmor/KubeArmor/wiki/KubeArmor-OCI-Hooks-Design#crio-o)
 
-[Containerd](https://docs.google.com/document/d/1abw7IwlLCgS1VUQLHM5PtxbaYPwkkIZyQCzbcd7MLUg/edit#heading=h.z5ku7guq2l6w)
+- [Containerd](https://github.com/kubearmor/KubeArmor/wiki/KubeArmor-OCI-Hooks-Design#containerd)
 
-[OCI Hooks Limitations](https://docs.google.com/document/d/1abw7IwlLCgS1VUQLHM5PtxbaYPwkkIZyQCzbcd7MLUg/edit#heading=h.fk9txzzdu116)
+[OCI Hooks Limitations](https://github.com/kubearmor/KubeArmor/wiki/KubeArmor-OCI-Hooks-Design#oci-hooks-limitations)
 
-[Other options we’ve considered](https://docs.google.com/document/d/1abw7IwlLCgS1VUQLHM5PtxbaYPwkkIZyQCzbcd7MLUg/edit#heading=h.uex31uuc8i5q)
+[Other options we’ve considered](https://github.com/kubearmor/KubeArmor/wiki/KubeArmor-OCI-Hooks-Design#other-options-weve-considered)
 
-[Pod Informers](https://docs.google.com/document/d/1abw7IwlLCgS1VUQLHM5PtxbaYPwkkIZyQCzbcd7MLUg/edit#heading=h.kebkqt6e07n2)
+[Pod Informers](https://github.com/kubearmor/KubeArmor/wiki/KubeArmor-OCI-Hooks-Design#pod-informers)
 
-[Fanotify](https://docs.google.com/document/d/1abw7IwlLCgS1VUQLHM5PtxbaYPwkkIZyQCzbcd7MLUg/edit#heading=h.9x2o84r908c)
+[Fanotify](https://github.com/kubearmor/KubeArmor/wiki/KubeArmor-OCI-Hooks-Design#fanotify)
 
 # Overview
 
