@@ -1,3 +1,5 @@
+THIS METHODOLOGY IS A ROUGH TEMPORARY METHOD AND WILL CHANGE DRASTICALLY 
+
 ## Setting up the environment
 
 1. A Kuberenetes Cluster with sock-shop deployment installed. (Note, we'll be using a custom sock-shop deployment which has two replicas of the frontend pod)
