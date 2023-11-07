@@ -6,7 +6,19 @@ THIS METHODOLOGY IS NOT WELL WRITTEN YET AND WILL CHANGE DRASTICALLY
 
 2. Apache benchmark from the [httpd docker](https://hub.docker.com/_/httpd) which must be deployed to the cluster.
 
-   We generally use an AKS cluster with **two DS2_V2 (7 GB RAM and 2 vCPU )**
+### Config 
+- Node: 2-4
+- Platform - AKS
+- Workload -> [Sock-shop](https://github.com/microservices-demo/microservices-demo)
+- replica: 2 (For the frontend pod only)
+- Tool -> Apache-bench (request at front-end service)
+- Vm: DS_v2
+
+
+Vm | CPU | Ram | Data disks | Temp Storage
+-- | -- | -- | -- | --
+DS2_v2 | 2 | 7 GiB | 8 | 14 GiB
+
 
 3. Change `replicas:2` for the front-end deployment in the [sock-shop](https://microservices-demo.github.io/) demo, as given:
 
