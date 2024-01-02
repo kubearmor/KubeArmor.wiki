@@ -73,7 +73,6 @@ for ((i=0; i<${#repositories[@]}; i++)); do
    mv artifacts ${repositories[i]}
 done
 
-
 echo "Script completed successfully."
 exit 0
 ```
@@ -235,6 +234,75 @@ Push helm chart
 
 ```
 helm push <helm_package.tgz> oci://<kubearmor_aws_ecr_registry>
+```
+
+The script given below can be used to automate the process of pushing image manifests for each of the target container images.
+
+```bash
+#!/bin/bash
+
+read -p "Have you Authenticated your client with aws ecr? (y/n): " answer
+
+if [ "$answer" == "y" ]; then
+
+  target=$1
+  rbac=$2
+
+  target_repo=""
+
+  if [[ "$target" == "" ]]; then
+    echo "Please Provide a target platform: [aws, oracle]"
+    exit
+  elif [[ "$target" == "aws" ]]; then
+    target_repo=<KUBEARMOR_AWS_ECR_REPO>
+  else
+    target_repo=<KUBEARMOR_ORACLE_OCI_REPO>
+  fi
+    echo $target_repo
+
+  repositories=("kubearmor" "kubearmor-init" "kubearmor-controller" "kubearmor-relay-server")
+  tags=("v1.1.1" "v1.1.1" "v1.1.1" "v1.1.0")
+
+  if [[ "$rbac" != "" ]]; then
+    repositories=("kube-rbac-proxy")
+    tags=("v0.12.0")
+  fi
+
+  # Loop through the target repositories
+  for ((i=0; i<${#repositories[@]}; i++)); do
+    repository="$target_repo/${repositories[i]}"
+    tag=${tags[i]}
+
+    echo "Processing $repository image..."
+
+    # create manifest for arm64 and amd64 architecture images
+    echo "Creating manifest for $repository:$tag"
+    docker manifest create $repository:$tag \
+      $repository:"$tag-amd64"  \
+      $repository:"$tag-arm64"
+
+    # annotate the manifest
+    echo "Annotating manifest for $repository:$tag"
+    docker manifest annotate --os=linux --arch arm64 $repository:$tag \
+      $repository:$tag-arm64
+
+    docker manifest annotate --os=linux --arch amd64 $repository:$tag \
+      $repository:$tag-amd64
+
+    echo "Pushing manifest for $repository:$tag"
+    docker manifest push $repository:$tag
+
+  done
+
+elif [ "$answer" == "n" ]; then
+  echo "Authenticate the docker client first, refer to aws/oracle documentation"
+  exit 0
+else
+  echo "Invalid input. Exiting the script."
+  exit 1
+fi
+
+echo "Script execution completed."
 ```
 
 ### 4. Update the Listing
