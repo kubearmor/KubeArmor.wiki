@@ -1,4 +1,4 @@
-LSM hooks in Linux Kernel mediates access to internal kernel objects such as
+LSM (Linux Security Module) hooks in Linux Kernel mediates access to internal kernel objects such as
 inodes, tasks, files, devices, and IPC. LSMs, in general, refer to these generic
 hooks added in the core kernel code. Further, security modules could make use
 of these generic hooks to implement enhanced access control as independent
