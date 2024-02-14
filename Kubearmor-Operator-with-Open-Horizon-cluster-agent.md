@@ -102,7 +102,7 @@ hzn agreement list
 
 11. Check if the operator is up in the cluster:
 ```
-kubectl get service -n openhorizon-agent
+kubectl get pods -n openhorizon-agent
 ```
 
 Kubearmor-Operator has now been successfully deployed. Now apply this policy to deploy all the components of Kubearmor which is done by the operator:
