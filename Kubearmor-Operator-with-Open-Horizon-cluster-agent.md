@@ -60,7 +60,7 @@ cat << 'EOF' > horizon/deployment.policy.json
 "properties": [
 ],
 "constraints": [
-   "example == my-operator"
+   "example == kubearmor-operator"
 ],
 "userInput": [
 ]
