@@ -348,8 +348,7 @@ To get the CPU and memory usage of each of the microservices you need to write t
 Below is the generic query to get the CPU usage of microservices:
 
 ```bash
-sum(container_memory_usage_bytes{pod=~"<deployment-name>-.*", namespace="<deployment-namespace>"})
-```
+sum(rate(container_cpu_usage_seconds_total{pod=~"<deployment-name>-.*", container = "", namespace="<deployment-namespace>"}[1m]))```
 
 Below is the generic query to get the memory usage of microservices:
 
