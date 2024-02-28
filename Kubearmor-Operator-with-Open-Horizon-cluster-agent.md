@@ -24,9 +24,16 @@ helm repo add kubearmor https://kubearmor.github.io/charts
 helm repo update kubearmor
 helm template kubearmor/kubearmor-operator -n openhorizon-agent >> kubearmor-operator.yaml
 ```
-- Kubearmor Operator config: https://github.com/kubearmor/KubeArmor/blob/main/deployments/helm/KubeArmorOperator/crds/operator.kubearmor.com_kubearmorconfigs.yaml
+Compress this yaml file using the command `tar -cvzf` command. Assuming the name of the file is **operator.tar.gz**
 
-Compress these config files using the command `tar -cvzf` command. Assuming the name of the file is **operator.tar.gz**
+- Kubearmor Operator config:
+
+```
+kubectl apply -f https://github.com/kubearmor/KubeArmor/blob/main/deployments/helm/KubeArmorOperator/crds/operator.kubearmor.com_kubearmorconfigs.yaml
+```
+
+
+
 
 4. Edit the horizon/service.definition.json file to point to the operator's yaml archive created in the previous step. Assuming it is in the my-operator/ directory, you can make it the following:
 
@@ -107,10 +114,12 @@ kubectl get pods -n openhorizon-agent
 
 Kubearmor-Operator has now been successfully deployed. Now apply this policy to deploy all the components of Kubearmor which is done by the operator:
 ```
-kubectl apply -f https://raw.githubusercontent.com/kubearmor/KubeArmor/main/pkg/KubeArmorOperator/config/samples/sample-config.yml
+wget https://raw.githubusercontent.com/kubearmor/KubeArmor/main/pkg/KubeArmorOperator/config/samples/sample-config.yml
+
+# Change the namespace to openhorizon-agent
 ```
 
-This sample config can be modified according to the config you want.
+This sample config can be modified according to the config you want. 
 
 
 
