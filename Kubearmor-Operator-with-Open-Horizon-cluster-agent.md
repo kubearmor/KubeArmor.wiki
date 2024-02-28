@@ -83,7 +83,7 @@ Now we go back to our cluster host (or if on the same host, alias hzn back as in
 cat << 'EOF' > node.policy.json
 {
 "properties": [
-   { "name": "example", "value": "my-operator" }
+   { "name": "example", "value": "kubearmor-operator" }
 ]
 }
 EOF
