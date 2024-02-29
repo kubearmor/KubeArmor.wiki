@@ -1,4 +1,7 @@
-# Benchmarking data 
+# Benchmarking data
+
+You can setup the benchmarking environment by following [this](https://github.com/kubearmor/KubeArmor/wiki/Kubearmor-Performance-Benchmarking-Guide) guide.
+
 ### Config 
 - Node: 3 e2-custom-2-4096 (2vCPU. 4GB RAM), 1 e2-standard-4  = 4 Node Cluster
 - Platform - GKE
@@ -36,32 +39,42 @@ without kubearmor | 2000 | - | - | 388.6 | 0 | 957.17m (23 replica) | 301.6m (3 
 
 ## BPF LSM benchmarking data
 
-Scenario | Users | Kubearmor CPU | Kubearmor Relay CPU (m) | Throughput (req/s) | Failed Requests | Micro-service CPU (Frontend) | Micro-service CPU (CartService) | Micro-service CPU (CurrencyService) | Kubearmor Memory | Kubearmor Relay Memory
+Scenario | Users | Kubearmor CPU | Kubearmor Memory | Throughput (req/s) | Kubearmor Relay CPU (m) | Kubearmor Relay Memory | Percentage Drop | Micro-service CPU (Frontend) | Micro-service CPU (CartService) | Micro-service CPU (CurrencyService) | 
 -- |  --  |  --  |  --  |  --  |  --  |  --  |  --  |  --  |  --  |  --
-with Kubearmor (without policy) | 2000 | 178.1m (4 replica) | 58.5m | 380.25 | 0 | 900.4m (23 replica) | 367.85m (3 replica) | 1032m (25 replica) | 945.1M (4 replica) | 32.9M (1 replica) |
-with Kubearmor (with process policy) | 2000 | 189.12m (4 replica) | 64.6m | 381.08 | 0 | 904.2m (23 replica) | 346.2m (3 replica) | 1049.2m (25 replica) | 957.85M (4 replica) | 33.8M (1 replica) |
-with Kubearmor (with process, network policy) | 2000 | 181.5m (4 replica) | 61.4m | 374.3 | 0 | 916m (23 replica) | 330.65m (3 replica) | 1076.5m (25 replica) | 955.2M (4 replica) | 33.4M (1 replica) |
-with Kubearmor (with process, network, file policy) | 2000 | 182.1m (4 replica) | 66.6m | 368.58 | 0 | 894.5m (23 replica) | 331.75m (3 replica) | 1173.6m (25 replica) | 965.1M (4 replica) | 34.2M (1 replica) |
+|with Kubearmor (without policy)|2000|178.1m (4 replica)|945.1M (4 replica)|380.25|58.5m|32.9M| |900.4m (23 replica)|367.85m (3 replica)|1032m (25 replica)|
+|with Kubearmor (with process policy)|2000|189.12m (4 replica)|957.85M (4 replica)|381.08|64.6m|33.8M| |904.2m (23 replica)|346.2m (3 replica)|1049.2m (25 replica)|
+|with Kubearmor (with process, network policy)|2000|181.5m (4 replica)|955.2M (4 replica)|374.3|61.4m|33.4M| |916m (23 replica)|330.65m (3 replica)|1076.5m (25 replica)|
+|with Kubearmor (with process, network, file policy)|2000|182.1m (4 replica)|965.1M (4 replica)|368.58|66.6m|34.2M| |894.5m (23 replica)|331.75m (3 replica)|1173.6m (25 replica)|
 
 ## AppArmor LSM Benchmarking Data
 
 ### Pure AppArmor Benchmark, without System Monitor
 
-Scenario | Users | Kubearmor CPU | Kubearmor Relay CPU (m) | Throughput (req/s) | Failed Requests | Micro-service CPU (Frontend) | Micro-service CPU (CartService) | Micro-service CPU (CurrencyService) | Kubearmor Memory | Kubearmor Relay Memory
+Scenario | Users | Kubearmor CPU | Kubearmor Memory | Throughput (req/s) | Kubearmor Relay CPU (m) | Kubearmor Relay Memory | Percentage Drop | Micro-service CPU (Frontend) | Micro-service CPU (CartService) | Micro-service CPU (CurrencyService) | 
 -- |  --  |  --  |  --  |  --  |  --  |  --  |  --  |  --  |  --  |  --
-|with Kubearmor (without policy)                                                                                                                                           |2000  |152.75m (4 replica)  |42.75m |376.1 | 0 | 897.8m (23 replicas) | 351.8m (3 replica) |1075.2m (25 replica)|357.75M (4 replica)| 51.32M |
-|with Kubearmor (with process policy)                                                                                                                                      |2000  |149.02m (4 replica)  |54.1m             |372.2               |       0          |872.3 (23 replicas)         |      354.9m (3 replica)  |1132.4m (25 replica)               |393.8M (4 replica) |49.5M                 |
-|with Kubearmor (with process, network policy)                                                                                                                             |2000  |154.6m (4 replica)   |55.2m             |371.3               |         0        | 863.4m (23 replicas)        |      354.2m (3 replica)                           | 1125.9m  (25 replica)              |394.7M (4 replica) |48.5M                 |
-|with Kubearmor (with process, network, file policy)                                                                                                                       |2000  |151.2m (4 replica)   |54.4m             |368.6               |          0       | 875m (23 replicas)          |      413.25m (3 replica)  |1139.6m(25 replica)                |393.4M (4 replica) |50.12M                |
-
+|with Kubearmor (without policy)|2000|152.75m (4 replica)|357.75M (4 replica)|376.1|42.75m|51.32M| |897.8m (23 replicas)|339.6m (3 replica)|1075.2m (25 replica)|
+|with Kubearmor (with process policy)|2000|149.02m (4 replica)|393.8M (4 replica)|372.2|54.1m|49.5M| |872.3 (23 replicas)|354.9m (3 replica)|1132.4m (25 replica)|
+|with Kubearmor (with process, network policy)|2000|154.6m (4 replica)|394.7M (4 replica)|371.3|55.2m|48.5M| |863.4m (23 replicas)|354.2m (3 replica)|1125.9m  (25 replica)|
+|with Kubearmor (with process, network, file policy)|2000|151.2m (4 replica)|393.4M (4 replica)|368.6|54.4m|50.12M| |875m (23 replicas)|413.25m (3 replica)|1139.6m(25 replica)|
 
 ##  Enabled System Monitor, Visbility set to None
 
 We enable system monitor, so as we receive policy violation alerts
  
-Scenario | Users | Kubearmor CPU | Kubearmor Relay CPU (m) | Throughput (req/s) | Failed Requests | Micro-service CPU (Frontend) | Micro-service CPU (CartService) | Micro-service CPU (CurrencyService) | Kubearmor Memory | Kubearmor Relay Memory
+Scenario | Users | Kubearmor CPU | Kubearmor Memory | Throughput (req/s) | Kubearmor Relay CPU (m) | Kubearmor Relay Memory | Percentage Drop | Micro-service CPU (Frontend) | Micro-service CPU (CartService) | Micro-service CPU (CurrencyService) | 
 -- |  --  |  --  |  --  |  --  |  --  |  --  |  --  |  --  |  --  |  --
-with Kubearmor (without policy)                                                                                                                                           |2000  |198.5m (4 replica)   |54.1m             |376.7               |         0        |969.9m (23 replica)         |                                352.3m (3 replica)             |1250.5m (25 replica)               |1.35G (4 replica)  |36.9M                 |
-with Kubearmor (with process policy)                                                                                                                                      |2000  |208.5m (4 replica)   |60.7m             |374.6               |          0       |954.6m (23 replica)         |                                 346.3m (3 replica)             |1246.8m (25 replica)               |1.3G (4 replica)   |35.8M                 |
-with Kubearmor (with process, network policy)                                                                                                                             |2000  |213.6m (4 replica)   |64.6m             |373.2               |          0       |989.4m (23 replica)         |                                 318.4m (3 replica)             |1297.6m (25 replica)               |1.21G (4 replica)  |37.4M                 |
-with Kubearmor (with process, network, file policy)                                                                                                                       |2000  |217.5m (4 replica)   |62.2m             |363.5               |          0       |955.4m  (23 replica)        |                                 362.7m (3 replica)             |1209.1m (25 replica)               |1.21G (4 replica)  |37.2M                 |
+|with Kubearmor (without policy)|2000|198.5m (4 replica)|1.35G (4 replica)|376.7|54.1m|36.9M| |969.9m (23 replica)|352.3m (3 replica)|1250.5m (25 replica)|
+|with Kubearmor (with process policy)|2000|208.5m (4 replica)|1.3G (4 replica)|374.6|60.7m |35.8M| |954.6m (23 replica)|346.3m (3 replica)|1246.8m (25 replica)|
+|with Kubearmor (with process, network policy)|2000|213.6m (4 replica)|1.21G (4 replica)|373.2|64.6m|37.4M| |989.4m (23 replica)|318.4m (3 replica)|1297.6m (25 replica)|
+|with Kubearmor (with process, network, file policy)|2000|217.5m (4 replica)|1.21G (4 replica)|363.5|62.2m|37.2M| |955.4m  (23 replica)|362.7m (3 replica)|1209.1m (25 replica)|
+
+
+## Benchmarking data with different modes of visibility
+
+Scenario | Users | Kubearmor CPU | Kubearmor Memory | Throughput (req/s) | Kubearmor Relay CPU (m) | Kubearmor Relay Memory | Percentage Drop | Micro-service CPU (Frontend) | Micro-service CPU (CartService) | Micro-service CPU (CurrencyService) | 
+-- |  --  |  --  |  --  |  --  |  --  |  --  |  --  |  --  |  --  |  --
+|with Kubearmor (visibility: none)|2000|196.9m (4 replica)|1.20G (4 replica)|373.3|61.04m|39.7M (1 replica)| |1124.6m (21 replica)|345.17m (3 replica)|994.6m (23 replica)|
+|with Kubearmor (visibility: process)|2000|187.1m (4 replica)|1.13G (4 replica)|375|60.4m|35.9M (1 replica)| |1125.9m (21 replica)|335.1m (3 replica)|1246.9m (23 replica)|
+|with Kubearmor (visibility: process, file)|2000|237.4m (4 replica)|1.10G (4 replica)|340.5|58.3m|34.83M (1 replica)| |1232.5m (22 replica)|296.11m (2 replica)|1128.03m (22 replica))|
+|with Kubearmor (visibility: process, network)|2000|257.1m (4 replica)|1.06G (4 replica)|354.8|94.75m|36.3M (1 replica)| |1209.9m (20 replica)|335.02m (3 replica)|1136.1m (22 replica)|
+|with Kubearmor (visibility: process, network, file)|2000|275.3m (4 replica)|1.11G (4 replica)|312.86|93.2m|35.2M (1 replica)| |1237.1m (23 replica)|321.2 (3 replica)|1430.4 (26 replica)|
