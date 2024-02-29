@@ -36,14 +36,6 @@ without kubearmor | 2000 | - | - | 388.6 | 0 | 957.17m (23 replica) | 301.6m (3 
 
 ## BPF LSM benchmarking data
 
-## With Kubearmor and disabled system monitoring
-
-Scenario  | Users | Kubearmor CPU | Kubearmor Relay CPU (m) | Throughput (req/s) | Failed Requests | Micro-service CPU (Frontend) | Micro-service CPU (CartService) | Micro-service CPU (CurrencyService) | Kubearmor Memory | Kubearmor Relay Memory
---  |  --  |  --  |  --  |  --  |  --  |  --  |  --  |  --  |  --  |  --
-without kubearmor | 2000 | 155.82m (4 replica) | 54.15m | 377.62 | 0 | 1224.6m (23 replicas) | 355.52m (3 replicas) | 1077.77m (22 replica) | 1.09G (4 replica) | 30.2M (1 replica) |
-
-## With Kubearmor with disabled system monitoring and policy applied to each microservice
-
 Scenario | Users | Kubearmor CPU | Kubearmor Relay CPU (m) | Throughput (req/s) | Failed Requests | Micro-service CPU (Frontend) | Micro-service CPU (CartService) | Micro-service CPU (CurrencyService) | Kubearmor Memory | Kubearmor Relay Memory
 -- |  --  |  --  |  --  |  --  |  --  |  --  |  --  |  --  |  --  |  --
 with Kubearmor (without policy) | 2000 | 178.1m (4 replica) | 58.5m | 380.25 | 0 | 900.4m (23 replica) | 367.85m (3 replica) | 1032m (25 replica) | 945.1M (4 replica) | 32.9M (1 replica) |
@@ -53,7 +45,7 @@ with Kubearmor (with process, network, file policy) | 2000 | 182.1m (4 replica) 
 
 ## AppArmor LSM Benchmarking Data
 
-## With Kubearmor with disabled system monitoring with policy applied to each microservice with Apparmor and visibility set to none
+### Pure AppArmor Benchmark, without System Monitor
 
 Scenario | Users | Kubearmor CPU | Kubearmor Relay CPU (m) | Throughput (req/s) | Failed Requests | Micro-service CPU (Frontend) | Micro-service CPU (CartService) | Micro-service CPU (CurrencyService) | Kubearmor Memory | Kubearmor Relay Memory
 -- |  --  |  --  |  --  |  --  |  --  |  --  |  --  |  --  |  --  |  --
@@ -63,8 +55,10 @@ Scenario | Users | Kubearmor CPU | Kubearmor Relay CPU (m) | Throughput (req/s)
 |with Kubearmor (with process, network, file policy)                                                                                                                       |2000  |151.2m (4 replica)   |54.4m             |368.6               |          0       | 875m (23 replicas)          |      413.25m (3 replica)  |1139.6m(25 replica)                |393.4M (4 replica) |50.12M                |
 
 
-##  With Kubearmor with enabled system monitoring with policy applied to each microservice with Apparmor and visibility set to none
+##  Enabled System Monitor, Visbility set to None
 
+We enable system monitor, so as we receive policy violation alerts
+ 
 Scenario | Users | Kubearmor CPU | Kubearmor Relay CPU (m) | Throughput (req/s) | Failed Requests | Micro-service CPU (Frontend) | Micro-service CPU (CartService) | Micro-service CPU (CurrencyService) | Kubearmor Memory | Kubearmor Relay Memory
 -- |  --  |  --  |  --  |  --  |  --  |  --  |  --  |  --  |  --  |  --
 with Kubearmor (without policy)                                                                                                                                           |2000  |198.5m (4 replica)   |54.1m             |376.7               |         0        |969.9m (23 replica)         |                                352.3m (3 replica)             |1250.5m (25 replica)               |1.35G (4 replica)  |36.9M                 |
