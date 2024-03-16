@@ -54,7 +54,25 @@ kubectl taint nodes <node-name> color:blue:NoSchedule
 ```bash
 kubectl apply -f microservices-demo/release/kubernetes-manifests.yaml
 ```
-11. Now, we need to expose the loadgenerator ui to access it, for this we need to create a service to expose the webui to external traffic.
+
+11. Now apply the [hpa](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/) to manage and autoscale the pods according to the incoming load.
+
+```bash
+        kubectl autoscale deployment cartservice --cpu-percent=50 --min=2 --max=400
+	kubectl autoscale deployment currencyservice --cpu-percent=50 --min=2 --max=400
+	kubectl autoscale deployment emailservice --cpu-percent=50 --min=2 --max=400
+	kubectl autoscale deployment checkoutservice --cpu-percent=50 --min=2 --max=400
+	kubectl autoscale deployment frontend --cpu-percent=50 --min=5 --max=400
+	kubectl autoscale deployment paymentservice --cpu-percent=50 --min=2 --max=400
+	kubectl autoscale deployment productcatalogservice --cpu-percent=50 --min=2 --max=400
+	kubectl autoscale deployment recommendationservice --cpu-percent=50 --min=2 --max=400
+	kubectl autoscale deployment redis-cart --cpu-percent=50 --min=1 --max=400
+	kubectl autoscale deployment shippingservice --cpu-percent=50 --min=2 --max=400
+	kubectl autoscale deployment adservice --cpu-percent=50 --min=1 --max=400
+
+```
+ 
+12. Now, we need to expose the loadgenerator ui to access it, for this we need to create a service to expose the webui to external traffic.
 
 ```bash
 cat <<EOF | kubectl apply -f -
@@ -75,15 +93,15 @@ spec:
   Now just copy the ip of one of the cluster node and paste it in the web browser followed by the NodePort i.e 30001, you should now be able 
   to access the locust webui.
 
-12. Now, we need to deploy the monitoring stack i.e Prometheus so that we can capture the CPU and Memory Usage of the microservices in real-time.
+13. Now, we need to deploy the monitoring stack i.e Prometheus so that we can capture the CPU and Memory Usage of the microservices in real-time.
 
-13. First of all deploy ksm (kube-state-metrics) so that we can capture the perf logs.
+14. First of all deploy ksm (kube-state-metrics) so that we can capture the perf logs.
 
 ```bash
 git clone https://github.com/kubernetes/kube-state-metrics.git
 kubectl apply -f kube-state-metrics/examples/standard
 ```
-14. Now deploy the prometheus components one by one.
+15. Now deploy the prometheus components one by one.
 
 ```bash
 cat <<EOF | kubectl apply -f -
