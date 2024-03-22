@@ -29,7 +29,7 @@ Compress this yaml file using the command `tar -cvzf` command. Assuming the name
 - Kubearmor Operator config:
 
 ```
-kubectl apply -f https://github.com/kubearmor/KubeArmor/blob/main/deployments/helm/KubeArmorOperator/crds/operator.kubearmor.com_kubearmorconfigs.yaml
+kubectl apply -f https://raw.githubusercontent.com/kubearmor/KubeArmor/main/deployments/helm/KubeArmorOperator/crds/operator.kubearmor.com_kubearmorconfigs.yaml
 ```
 
 
