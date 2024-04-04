@@ -2,6 +2,9 @@
 
 Open Horizon is a platform for managing the service software lifecycle of containerized workloads and related machine learning assets. It enables management of applications deployed to distributed webscale fleets of edge computing nodes and devices without requiring on-premise administrators. 
 
+![image](https://github.com/kubearmor/KubeArmor/assets/23097199/91c855fd-5013-4667-abdd-96de163c8d89)
+
+
 ## KubeArmor
 KubeArmor is a cloud-native runtime security enforcement system that restricts the behavior (such as process execution, file access, and networking operation) of containers and nodes (VMs) at the system level
 
