@@ -2,6 +2,8 @@
 1. [RedHat](#redhat)
 
 *   [Update Operator Bundle](#update-operator-bundle)
+*   [Test Operator](#test-the-operator)
+*   [Publish Operator](#publish-the-operator)
 
 2. [AWS](#aws)
 
@@ -18,7 +20,7 @@
 **key parts of the bundle spec:**
 
 [alm examples](https://github.com/redhat-openshift-ecosystem/certified-operators/blob/bdfb0f8b40a7ef717d620fd883d6cc9d6b86abe3/operators/kubearmor-operator-certified/1.3.2/manifests/kubearmor-operator-certified.clusterserviceversion.yaml#L5):
-provide an example of the CR (`kubearmorconfig`) supposed to be created by the user to configure the KubeArmor deployment.
+provide an example of the CR (`kubearmorconfig`) expected to be created by the user to configure the KubeArmor deployment.
 
 [crdSpec](https://github.com/redhat-openshift-ecosystem/certified-operators/blob/bdfb0f8b40a7ef717d620fd883d6cc9d6b86abe3/operators/kubearmor-operator-certified/1.3.2/manifests/kubearmor-operator-certified.clusterserviceversion.yaml#L59): specification of the Custom Resource that operator provides, use `specDescriptors` field to provide the short description of the fields supported by the CR for user's understanding.
 
