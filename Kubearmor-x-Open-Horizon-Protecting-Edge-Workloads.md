@@ -57,6 +57,61 @@ KubeArmor already supports k8s-orchestrated workloads and provides KVMService th
 *  KubeArmor empowers DevSecOp teams to create and enforce granular security policies that prevent the execution of known crypto-mining software within their Kubernetes clusters.
 *  The provided policy template demonstrates how KubeArmor can block the execution of popular mining tools like xmrig, Dero miner, and PwnRig miner, effectively thwarting cryptojacking attempts before they take hold.
 
+Kubearmor Policy to prevent cryptojacking attacks:
+```
+apiVersion: security.kubearmor.com/v1
+kind: KubeArmorPolicy
+metadata:
+  name: prevent-crypto-miners
+  namespace: wordpress-mysql
+spec:
+  selector:
+    matchLabels:
+      app: wordpress
+  message: cryptominer detected and blocked
+  severity: 2
+  action: Block                     
+  tags:  [ "cryptominer", "fim" ]
+  process:
+    matchPaths:
+    # do not allow execution of binaries from /tmp/ folder
+    
+    # do not allow execution of xmrig (xmrig.com)
+    - execname: xmrig
+    
+    # prevent execution of Dero miner
+    - execname: dero
+    - execname: dero-miner-linux-amd64
+    - execname: dero-wallet-cli-linux-amd64
+    - execname: derod-linux-amd64
+
+    # do not allow execution of masscan/zgrab2/nmap used for recon 
+    - execname: zgrab2 
+    - execname: masscan
+    - execname: nmap
+    
+    # do not allow package management tools execution
+    # execname allows to bloc
+    - execname: apt
+    - execname: apk  
+    
+    # time sync is important for miners. typically ntpdate is used.
+    - execname: ntpdate
+
+  # Do not allow overwriting system binaries
+  file:
+    matchDirectories:
+    - dir: /usr/local/bin/
+    - dir: /sbin/
+    - dir: /bin/
+    - dir: /usr/bin/
+    - dir: /var/local/bin/
+    - dir: /boot/
+    - dir: /tmp/
+      readOnly: true
+      recursive: true
+```
+
 ## Edge application sandboxing (Zero Trust)
 
 ### Why Zero Trust?
@@ -65,6 +120,28 @@ Implement the notion of "Trust no one" for the best security.
 ### What can Kubearmor do?
 * KubeArmor helps organizations enforce a zero trust posture within their Kubernetes clusters. It allows users to define an allow-based policy that allows specific operations, and denies or audits all other operations. 
 * This helps to ensure that only authorized activities are allowed within the cluster, and that any deviations from the expected behavior are denied and flagged for further investigation. 
+
+Kubearmor Policy for zero trust:
+```
+apiVersion: security.kubearmor.com/v1
+kind: KubeArmorPolicy
+metadata:
+  name: only-allow-nginx-exec
+spec:
+  selector:
+    matchLabels:
+      app: nginx
+  file:
+    matchDirectories:
+    - dir: /
+      recursive: true  
+  process:
+    matchPaths:
+    - path: /usr/sbin/nginx
+    - path: /bin/bash
+  action:
+    Allow
+```
 
 
 ## File Integrity Monitoring/Protection
@@ -75,6 +152,39 @@ Implement the notion of "Trust no one" for the best security.
 ### What can Kubearmor do?
 * With KubeArmor, one can not only monitor for changes but also block any write attempts in such system folders. Compliance frameworks such as PCI-DSS, SOX, NERC CIP, FISMA, HIPAA, SANS expect FIM to be in place. 
 
+Kubearmor Policy for File Monitoring:
+```
+apiVersion: security.kubearmor.com/v1
+kind: KubeArmorPolicy
+metadata:
+  name: fim-for-system-paths
+  namespace: wordpress-mysql
+spec:
+  action: Block
+  selector:
+    matchLabels:
+      app: wordpress
+  file:
+    matchDirectories:
+    - dir: /bin/
+      readOnly: true
+      recursive: true
+    - dir: /sbin/
+      readOnly: true
+      recursive: true
+    - dir: /usr/sbin/
+      readOnly: true
+      recursive: true
+    - dir: /usr/bin/
+      readOnly: true
+      recursive: true
+  message: Alert! An attempt to write to system directories denied.
+  severity: 5
+  tags:
+  - NIST
+  - PCI-DSS
+```
+
 ## noexec from /tmp/# 
 
 ### Attack scenario:
@@ -83,4 +193,25 @@ Implement the notion of "Trust no one" for the best security.
 
 ### What can Kubearmor do?
 * By hardening the /tmp folder, the attacker will not be able to execute the script, preventing such attacks. It's essential to implement these security measures to protect against these types of attacks and ensure the safety of the system.
+
+Kubearmor Policy for noexec:
+```
+apiVersion: security.kubearmor.com/v1
+kind: KubeArmorPolicy
+metadata:
+  name: ksp-block-exec-inside-tmp
+  namespace: wordpress-mysql
+spec:
+  tags:
+  - config-files
+  message: Alert! Execution attempted inside tmp folder
+  selector:
+    matchLabels:
+      app: wordpress
+  process:
+    matchPatterns:
+    - pattern: /tmp/*
+    - pattern: /var/tmp/*
+  action: Block
+```
 
