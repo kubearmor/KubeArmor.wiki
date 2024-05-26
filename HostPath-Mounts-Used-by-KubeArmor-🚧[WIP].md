@@ -2,7 +2,7 @@
 
 ## Introduction
 
-KubeArmor enhances security by monitoring and enforcing security policies at the kernel level. This requires access to various parts of the host file system. This document details the `hostPath` mounts used by KubeArmor, explaining their purposes and configurations.
+KubeArmor enhances security by monitoring and enforcing security policies at the kernel level. This requires access to various parts of the host file system. This document details the `hostPath` mounts used by KubeArmor.
 
 ## DaemonSet: KubeArmor
 
