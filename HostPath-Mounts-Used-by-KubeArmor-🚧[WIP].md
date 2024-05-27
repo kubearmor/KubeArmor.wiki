@@ -4,7 +4,7 @@
 
 KubeArmor enhances security by monitoring and enforcing security policies at the kernel level. This requires access to various parts of the host file system. This document details the `hostPath` mounts used by KubeArmor.
 
-## DaemonSet: KubeArmor
+## KubeArmor
 
 ### Mandatory Mounts
 
@@ -12,8 +12,10 @@ KubeArmor enhances security by monitoring and enforcing security policies at the
 
 - **Name**: `sys-kernel-debug-path`
 - **Path**: `/sys/kernel/debug`
+- **Type**: `Directory`
 - **Purpose**: Provides access to the kernel's debug file system, essential for KubeArmor to use tracepoints for monitoring system calls and other kernel-level events.
-
+#### 2. **Container runtime sockets (read-only)** : needed for interacting with container runtimes, would be removed soon as we adopt OCI hooks 
+**Type**: `Socket`
 ### Conditional Mounts
 
 The following path is mounted only when we are using apparmor as enforcer:
@@ -21,22 +23,71 @@ The following path is mounted only when we are using apparmor as enforcer:
 
 - **Name**: `etc-apparmor-d-path`
 - **Path**: `/etc/apparmor.d`
+- **Type**: `Directory`
 
 The following paths are mounted only when BTF (BPF Type Format) is not present on the system and an init container is required:
 
-#### 1. lib-modules-path
+#### 1. lib-modules-path (Read Only)
 
-- **Name**: ` lib-modules-path`
+- **Name**: `lib-modules-path`
 - **Path**: `/lib/modules`
+- **Type**: `Directory`
 
-#### 2. usr-src Path
+#### 2. usr-src Path (Read Only)
 
-- **Name**: `usr-src-path`
+- **Name**: `usr-src-path` 
 - **Path**: `/usr/src`
+- **Type**: `Directory`
 
-#### 3. os-release-path
-
+#### 3. os-release-path (Read Only)
 - **Name**: `os-release-path`
 - **Path**: `/etc/os-release`
+- **Type**: `File`
+
+## Kubearmor controller
+
+#### 1. sys-path
+
+- **Name**: `sys-path`
+- **Path**: `/sys/kernel/security`
+- **Type**: `Directory`
+
+## Kubearmor Snitch
+
+#### 1. apparmor-path
+- **Name**: `apparmor-path`
+- **Path**: `/etc/apparmor.d/`
+- **Type**: `Directory`
+
+#### 2. sys-path
+- **Name**: `sys-path`
+- **Path**: ` /sys/  `
+- **Type**: `Directory`
+
+#### 3. sys-path
+- **Name**: `sys-path`
+- **Path**: ` /sys/  `
+- **Type**: `Directory`
+
+#### 4. var-path
+- **Name**: `var-path`
+- **Path**: ` /var/  `
+- **Type**: `Directory`
+
+#### 5. run-path
+- **Name**: `run-path`
+- **Path**: ` /run/  `
+- **Type**: `Directory`
+
+#### 6. seccomp-path
+- **Name**: `seccomp-path`
+- **Path**: `/var/lib/kubelet/seccomp`
+- **Type**: `DirectoryOrCreate `
+
+                                                                                                    
+                  
+                                      
+
+
 
 
