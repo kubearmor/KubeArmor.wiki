@@ -9,7 +9,7 @@ NOTE: The cluster agent and the all-in-one agent should be on different hosts, b
 1. If you have not already done so, complete the steps in this section:
  [Preconditions for Using the Operator Example Edge Service](https://github.com/open-horizon/examples/blob/master/edge/services/nginx-operator/README.md#preconditions)
 
-NOTE: from Step 2, the following commands are to be done on a separate machine that is connected to the horizon exchange server, but if it's done under one single machine, then simply `unalias hzn` so that host hzn cli is used, which was previously aliased in the precondition step.
+NOTE: from Step 2, the following commands are to be done on a separate machine that is connected to the horizon exchange server, but if it's done under one single machine, then simply use a different alias for the hzn cli of the agent pod, here, we will be using `hznpod` so that host hzn cli is used, which was previously aliased in the precondition step.
 
 2. Create a new working directory for a new horizon project:
 ```
