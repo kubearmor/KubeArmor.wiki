@@ -98,13 +98,13 @@ EOF
 
 9. Register your edge cluster with your new node policy:
 ```
-hzn register -u $HZN_EXCHANGE_USER_AUTH
-cat node.policy.json | hzn policy update -f-
-hzn policy list
+hznpod register -u $HZN_EXCHANGE_USER_AUTH
+cat node.policy.json | hznpod policy update -f-
+hznpod policy list
 ```
 10. Check to see the agreement has been created (this can take approximately 15 seconds):
 ```
-hzn agreement list
+hznpod agreement list
 ```
 
 11. Check if the operator is up in the cluster:
