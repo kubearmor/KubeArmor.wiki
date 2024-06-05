@@ -34,7 +34,6 @@ KubeArmor enhances security by monitoring and enforcing security policies at the
 6. **MAC_ADMIN**
    - **Name**: MAC_ADMIN
    - **Details**:
-     - **Description**: MAC_ADMIN enables a process to configure and manage MAC policies, which enforce security rules at the system level.
      - **Usage in KubeArmor**: KubeArmor uses MAC_ADMIN for managing LSM rules and for the loading of BPF programs.
 
 7. **SYS_RESOURCE**
@@ -50,7 +49,7 @@ KubeArmor enhances security by monitoring and enforcing security policies at the
 9. **CAP_DAC_OVERRIDE**
    - **Name**: CAP_DAC_OVERRIDE
    - **Details**:
-     - **Usage in KubeArmor**:  CAP_DAC_OVERRIDE is mainly needed by cilium/ebpf.
+     - **Usage in KubeArmor**: CAP_DAC_OVERRIDE is mainly needed by cilium/ebpf.
 
 10. **CAP_DAC_READ_SEARCH**
     - **Name**: CAP_DAC_READ_SEARCH
