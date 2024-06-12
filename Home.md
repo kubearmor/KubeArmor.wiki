@@ -34,3 +34,4 @@
 * [v0.11 Release Blog ✨](https://github.com/kubearmor/KubeArmor/wiki/v0.11-Release-Blog)
 * [v1.1 Release Blog ✨](https://github.com/kubearmor/KubeArmor/wiki/v1.1-Release-Blog)
 * [v1.3 Release Blog ✨](https://github.com/kubearmor/KubeArmor/wiki/v1.3.0-Release-Blog)
+* [v1.4 Release Blog ✨](https://github.com/kubearmor/KubeArmor/wiki/v1.4.0-Release-Blog)
