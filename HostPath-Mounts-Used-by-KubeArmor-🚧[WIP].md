@@ -24,7 +24,7 @@ The following path is mounted only when we are using apparmor as enforcer:
 - **Name**: `etc-apparmor-d-path`
 - **Path**: `/etc/apparmor.d`
 - **Type**: `Directory`
-
+- **Purpose**: Used to access apparmor profiles.
 The following paths are mounted only when BTF (BPF Type Format) is not present on the system and an init container is required:
 
 #### 1. lib-modules-path (Read Only)
@@ -32,17 +32,20 @@ The following paths are mounted only when BTF (BPF Type Format) is not present o
 - **Name**: `lib-modules-path`
 - **Path**: `/lib/modules`
 - **Type**: `Directory`
+- **Purpose**: Required to access kernel headers.
 
 #### 2. usr-src Path (Read Only)
 
 - **Name**: `usr-src-path` 
 - **Path**: `/usr/src`
 - **Type**: `Directory`
+- **Purpose**: Required to access kernel headers.
 
 #### 3. os-release-path (Read Only)
 - **Name**: `os-release-path`
 - **Path**: `/etc/os-release`
 - **Type**: `File`
+- **Purpose**: Provides information about operating system.
 
 ## Kubearmor controller
 
@@ -62,22 +65,28 @@ The following paths are mounted only when BTF (BPF Type Format) is not present o
 - **Purpose**: Provides information about the Apparmor filesystem.
 
 #### 2. sys-path
+
 - **Name**: `sys-path`
 - **Path**: ` /sys/  `
 - **Type**: `Directory`
 - **Purpose**: Provides information about the security filesystems and enforcer.
 
 #### 3. var-path
+
 - **Name**: `var-path`
 - **Path**: ` /var/  `
 - **Type**: `Directory`
 - **Purpose**: Provides information about container runtime.
+
 #### 4. run-path
+
 - **Name**: `run-path`
 - **Path**: ` /run/  `
 - **Type**: `Directory`
 - **Purpose**: Provides information about container runtime.
+
 #### 5. seccomp-path
+
 - **Name**: `seccomp-path`
 - **Path**: `/var/lib/kubelet/seccomp`
 - **Type**: `DirectoryOrCreate`
