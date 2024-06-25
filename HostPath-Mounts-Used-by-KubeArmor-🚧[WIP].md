@@ -25,6 +25,7 @@ The following path is mounted only when we are using apparmor as enforcer:
 - **Path**: `/etc/apparmor.d`
 - **Type**: `Directory`
 - **Purpose**: Used to access apparmor profiles.
+
 The following paths are mounted only when BTF (BPF Type Format) is not present on the system and an init container is required:
 
 #### 1. lib-modules-path (Read Only)
