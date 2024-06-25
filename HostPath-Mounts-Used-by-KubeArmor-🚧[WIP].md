@@ -59,31 +59,29 @@ The following paths are mounted only when BTF (BPF Type Format) is not present o
 - **Name**: `apparmor-path`
 - **Path**: `/etc/apparmor.d/`
 - **Type**: `Directory`
+- **Purpose**: Provides information about the Apparmor filesystem.
 
 #### 2. sys-path
 - **Name**: `sys-path`
 - **Path**: ` /sys/  `
 - **Type**: `Directory`
+- **Purpose**: Provides information about the security filesystems and enforcer.
 
-#### 3. sys-path
-- **Name**: `sys-path`
-- **Path**: ` /sys/  `
-- **Type**: `Directory`
-
-#### 4. var-path
+#### 3. var-path
 - **Name**: `var-path`
 - **Path**: ` /var/  `
 - **Type**: `Directory`
-
-#### 5. run-path
+- **Purpose**: Provides information about container runtime.
+#### 4. run-path
 - **Name**: `run-path`
 - **Path**: ` /run/  `
 - **Type**: `Directory`
-
-#### 6. seccomp-path
+- **Purpose**: Provides information about container runtime.
+#### 5. seccomp-path
 - **Name**: `seccomp-path`
 - **Path**: `/var/lib/kubelet/seccomp`
-- **Type**: `DirectoryOrCreate `
+- **Type**: `DirectoryOrCreate`
+- **Purpose**: Provides information about the seccomp profiles present on the system.
 
                                                                                                     
                   
