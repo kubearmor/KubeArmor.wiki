@@ -39,7 +39,7 @@ KubeArmor enhances security by monitoring and enforcing security policies at the
 7. **SYS_RESOURCE**
    - **Name**: SYS_RESOURCE
    - **Details**:
-     - **Usage in KubeArmor**: KubeArmor uses SYS_RESOURCE to manage resource allocations and ensure that critical processes have the resources they need. Needed on kernel < 5.11 by cilium/ebpf.
+     - **Usage in KubeArmor**: SYS_RESOURCE is mainly needed by cilium/ebpf on kernel < 5.11 .
 
 8. **IPC_LOCK**
    - **Name**: IPC_LOCK
