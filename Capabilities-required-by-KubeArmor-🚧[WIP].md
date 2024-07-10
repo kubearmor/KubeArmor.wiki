@@ -9,12 +9,12 @@ KubeArmor enhances security by monitoring and enforcing security policies at the
 1. **SETUID**
    - **Name**: SETUID
    - **Details**:
-     - **Usage in KubeArmor**: KubeArmor uses SETUID to allow to execute program that changes UID (e.g. required for package installation).
+     - **Usage in KubeArmor**: SETUID is mainly required by apparmor parser in KubeArmor.
 
 2. **SETGID**
    - **Name**: SETGID
    - **Details**:
-     - **Usage in KubeArmor**: KubeArmor uses SETGID to allow to execute program that changes GID .
+     - **Usage in KubeArmor**: SETGID is mainly required by apparmor parser in KubeArmor.
 
 3. **SETPCAP**
    - **Name**: SETPCAP
