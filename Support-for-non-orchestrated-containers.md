@@ -14,6 +14,7 @@ Once your environment has BPF LSM enabled, enforcement for unorchestrated worklo
 - `kubearmor.io/container.name`
 
 **NOTE**
+
 `kubearmor.io/container.name` is mutually exclusive with any other labels.
 
 ### Enforcement using AppArmor
@@ -22,6 +23,7 @@ Host policy enforcement with AppArmor works out of the box however, certain unor
 ### Allowed Label Selectors
 `kubearmor.io/container.name` is the only allowed label due to limitations of Docker with AppArmor.
 
+### Steps
 For generating this template in Docker, either of the two paths might be taken:
 1. First, create a `KubeArmorPolicy` for a the container you want to protect. This will lead to KubeArmor generating the template automatically. You can then update this policy and add new policies. Whenever you run the container, make sure you run it with the flag: `--security-opt apparmor=kubearmor_<container_name>` (replace <container_name> with the container's name).
 
