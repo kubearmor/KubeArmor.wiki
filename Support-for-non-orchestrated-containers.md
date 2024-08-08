@@ -4,7 +4,7 @@ Other than containers running in Kubernetes, KubeArmor supports securing unorche
 # LSM specific behaviour
 For enforcement, KubeArmor can use either of BPF LSM or AppArmor.
 
-### Enforcement using BPF LSM
+## Enforcement using BPF LSM
 Checkout this guide for [enabling BPF LSM](https://github.com/kubearmor/KubeArmor/blob/main/getting-started/FAQ.md#checking-and-enabling-support-for-bpf-lsm)
 
 Once your environment has BPF LSM enabled, enforcement for unorchestrated workloads is straight forward. You just need to create policies for nodes/containers with appropriate selectors and enforcement will work out of the box.
@@ -17,7 +17,7 @@ Once your environment has BPF LSM enabled, enforcement for unorchestrated worklo
 
 `kubearmor.io/container.name` is mutually exclusive with any other labels.
 
-### Enforcement using AppArmor
+## Enforcement using AppArmor
 Host policy enforcement with AppArmor works out of the box however, certain unorchestrated environments like Docker have this limitation where an AppArmor profile must exist and the container must be run with it specified as an option in order for enforcement to work. Thus, it is recommended to use BPF LSM if possible. However, if due to some reason BPF LSM is not available, see the below steps.
 
 ### Allowed Label Selectors
