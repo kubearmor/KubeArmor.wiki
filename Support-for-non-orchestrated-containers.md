@@ -9,11 +9,18 @@ Checkout this guide for [enabling BPF LSM](https://github.com/kubearmor/KubeArmo
 
 Once your environment has BPF LSM enabled, enforcement for unorchestrated workloads is straight forward. You just need to create policies for nodes/containers with appropriate selectors and enforcement will work out of the box.
 
+### Allowed Label Selectors
+- Any arbitrary labels added while running container
+- `kubearmor.io/container.name`
+
+**NOTE**
+`kubearmor.io/container.name` is mutually exclusive with any other labels.
+
 ### Enforcement using AppArmor
 Host policy enforcement with AppArmor works out of the box however, certain unorchestrated environments like Docker have this limitation where an AppArmor profile must exist and the container must be run with it specified as an option in order for enforcement to work. Thus, it is recommended to use BPF LSM if possible. However, if due to some reason BPF LSM is not available, see the below steps.
 
-#### Policy enforcement for containers running in Docker with AppArmor
-KubeArmor generates a template AppArmor profile for every container present in the system and eventually updates it using rules from `KubeArmorPolicy`.
+### Allowed Label Selectors
+`kubearmor.io/container.name` is the only allowed label due to limitations of Docker with AppArmor.
 
 For generating this template in Docker, either of the two paths might be taken:
 1. First, create a `KubeArmorPolicy` for a the container you want to protect. This will lead to KubeArmor generating the template automatically. You can then update this policy and add new policies. Whenever you run the container, make sure you run it with the flag: `--security-opt apparmor=kubearmor_<container_name>` (replace <container_name> with the container's name).
