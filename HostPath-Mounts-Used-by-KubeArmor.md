@@ -48,15 +48,6 @@ The following paths are mounted only when BTF (BPF Type Format) is not present o
 - **Type**: `File`
 - **Purpose**: Provides information about operating system.
 
-## Kubearmor controller
-
-#### 1. sys-path
-
-- **Name**: `sys-path`
-- **Path**: `/sys/kernel/security`
-- **Type**: `Directory`
-- **Purpose**: Provides information about the LSMs present on the system.
-
 ## Kubearmor Snitch
 
 #### 1. apparmor-path
