@@ -1,5 +1,5 @@
 # Support for non-orchestrated containers
-Other than containers running in Kubernetes, KubeArmor supports securing unorchestrated/non-orchestrated containerized workloads. Depending upon the host, both observability and policy enforcement in this mode.
+Other than containers running in Kubernetes, KubeArmor supports securing unorchestrated/non-orchestrated containerized workloads. Depending upon the host, both observability and policy enforcement is supported in this mode.
 
 # LSM specific behaviour
 For enforcement, KubeArmor can use either of BPF LSM or AppArmor.
