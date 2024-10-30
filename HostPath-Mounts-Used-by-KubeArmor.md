@@ -82,7 +82,7 @@ The following paths are mounted only when BTF (BPF Type Format) is not present o
 - **Name**: `seccomp-path`
 - **Path**: `/var/lib/kubelet/seccomp`
 - **Type**: `DirectoryOrCreate`
-- **Purpose**: Provides information about the seccomp profiles present on the system.
+- **Purpose**: Provides information about the seccomp profiles present on the system. Required only when securing [KubeArmor with seccomp](https://github.com/kubearmor/KubeArmor/blob/main/getting-started/kubearmor-security-enhancements.md#1-secure-kubearmor-with-seccomp).
 
                                                                                                     
                   
