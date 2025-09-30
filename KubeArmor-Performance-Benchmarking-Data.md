@@ -8,6 +8,11 @@ You can setup the benchmarking environment by following [this](https://github.co
 - Workload -> [Microservices-Demo](https://github.com/GoogleCloudPlatform/microservices-demo)
 - Tool -> Locust Loadgenerator (request at front-end service)
 
+## Summary
+* With default configuration (Visibility=Process, Network, and with policy enforcement), KubeArmor induces a CPU performance overhead of <3%.
+* The memory overhead with BPF-LSM was roughly 250MB. With AppArmor it is <100MB.
+* The primary performance overhead is induced when telemetry is turned on. By default, the File visibility is turned off by KubeArmor.
+* High performance overhead when File visibility is turned on. This is expected since there would be several file open events per second and these events have to be shipped to userspace and then to the control plane, incurring a huge overhead. Hence, KubeArmor keeps the File visibility turned off by default. Note that it is still possible to audit specific sensitive folder/file paths as necessary.  
 
 
 
