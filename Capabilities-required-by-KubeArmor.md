@@ -55,3 +55,8 @@ KubeArmor enhances security by monitoring and enforcing security policies at the
     - **Name**: CAP_DAC_READ_SEARCH
     - **Details**:
       - **Usage in KubeArmor**: CAP_DAC_READ_SEARCH is mainly needed by cilium/ebpf
+
+11. **NET_ADMIN**
+    - **Name**: NET_ADMIN
+    - **Details**:
+      - **Usage in KubeArmor**: KubeArmor uses NET_ADMIN for managing nftables rules
