@@ -4,11 +4,13 @@
 
 * [Unraveling BPF-LSM Superpowers 🛡️](https://barun.cc/posts/bpf-lsm-armor/)
 
-* [KubeArmor Performance Benchmarking](https://github.com/kubearmor/KubeArmor/wiki/KubeArmor-Performance-Benchmarking-Data)
-
-* [KubeArmor Annotation Controller Design](https://github.com/kubearmor/KubeArmor/wiki/Annotation-controller)
-
 * [Support for Oracle Container Engine for Kubernetes (OKE)](https://github.com/kubearmor/KubeArmor/wiki/KubeArmor-support-for-Oracle-Container-Engine-for-Kubernetes-(OKE))
+
+# Performance Benchmarking
+
+* [KubeArmor Performance Benchmarking Data - v1.7.6](https://github.com/kubearmor/KubeArmor/wiki/Performance-Benchmarking-v1.7.6)
+
+* [Previous KubeArmor Performance Benchmarking Data](https://github.com/kubearmor/KubeArmor/wiki/KubeArmor-Performance-Benchmarking-Data)
 
 # Design Documents
 
@@ -22,6 +24,7 @@
 
 # KubeArmor Release Checklist 
 [Documentation for manually testing KubeArmor](https://github.com/kubearmor/KubeArmor/wiki/KubeArmor-manual-tests-before-releases)
+
 # Version Release Blogs
 
 * [v0.3 Release Blog ✨](https://github.com/kubearmor/KubeArmor/wiki/KubeArmor-version-release-v0.3)
